@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIE-3 Seating Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student's exam-day pass, confident and quick to read on a phone
+   IDEA: a glowing 3D exam hall, rows of desks under a night sky, like the portfolio
+   PICTURE: the USN finder sits in a hall of floating neon desks; your seat lights up
+   COLOUR and TYPE: portfolio night #04060f, cyan #00f0ff lead, magenta #ff2ecc accent, green for "found"; Orbitron titles, Inter body
+   LAYOUT: hero finder first, results as day cards, then both timetables, footer credit */
+:root{color-scheme:dark;--bg:#04060f;--card:rgba(16,22,44,.62);--border:rgba(0,240,255,.22);--cyan:#00f0ff;--mag:#ff2ecc;--pur:#7b2eff;--green:#39ffb0;--text:#e8ecf8;--muted:#9aa3c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+#hall{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(123,46,255,.18),transparent 60%),linear-gradient(180deg,rgba(4,6,15,.15),rgba(4,6,15,.75) 70%,#04060f)}
+main,header,footer{position:relative;z-index:2}
+a{color:var(--cyan)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:rgba(4,6,15,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{font:800 15px/1 Orbitron,sans-serif;letter-spacing:.04em;color:var(--text);text-decoration:none}
+.brand b{color:var(--cyan)}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--text);background:rgba(0,240,255,.1);outline:none}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+.hero{min-height:calc(100vh - 60px);display:grid;align-content:center;gap:28px}
+.kicker{color:var(--cyan);font-weight:600;font-size:15px}
+h1{font:800 clamp(34px,6vw,64px)/1.04 Orbitron,sans-serif;margin:6px 0 10px;text-wrap:balance;background:linear-gradient(92deg,#fff 10%,var(--cyan) 55%,var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(0,240,255,.25))}
+.sub{color:var(--muted);max-width:640px;margin:0;font-size:17px}
+.finder{max-width:720px;padding:clamp(18px,3vw,28px);border-radius:22px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,46,204,.08),0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);transform:perspective(900px) rotateX(2deg)}
+.finder label{display:block;font-weight:600;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 240px;font:700 20px/1 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:rgba(4,6,15,.7);border:1px solid var(--border);border-radius:14px;padding:16px 18px;min-height:56px}
+input::placeholder{color:#4d5678;letter-spacing:.04em}
+input:focus{outline:2px solid var(--cyan);outline-offset:2px}
+button{font:700 16px/1 Inter,sans-serif;min-height:56px;padding:0 26px;border:0;border-radius:14px;cursor:pointer;color:#04060f;background:linear-gradient(135deg,var(--cyan),var(--green));box-shadow:0 0 24px rgba(0,240,255,.35)}
+button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hint{color:var(--muted);font-size:14px;margin:12px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:13px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;background:rgba(4,6,15,.5)}
+.chip b{color:var(--text)}
+#result{margin-top:0}
+.err{padding:16px 18px;border-radius:14px;border:1px solid rgba(255,46,204,.45);background:rgba(255,46,204,.08);color:#ffd2f3}
+.who{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.avatar{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:800 20px Orbitron,sans-serif;color:#04060f;background:linear-gradient(135deg,var(--cyan),var(--mag));box-shadow:0 0 30px rgba(255,46,204,.35)}
+.who h2{font:700 clamp(22px,3vw,30px)/1.1 Orbitron,sans-serif;margin:0}
+.who p{margin:2px 0 0;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.day{border-radius:20px;background:var(--card);border:1px solid var(--border);padding:18px;backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .35s,box-shadow .35s}
+.day:hover{transform:perspective(800px) translateY(-4px) rotateX(3deg);box-shadow:0 18px 50px rgba(0,240,255,.15)}
+.day h3{margin:0 0 12px;font:700 18px/1.2 Orbitron,sans-serif;color:var(--cyan)}
+.day h3 span{display:block;font:500 14px Inter,sans-serif;color:var(--muted);margin-top:4px}
+.exam{border-top:1px solid rgba(0,240,255,.12);padding-top:14px;margin-top:14px}
+.exam:first-of-type{border:0;padding-top:0;margin-top:0}
+.time{font:700 14px 'JetBrains Mono',monospace;color:var(--green);white-space:nowrap}
+.subj{font-weight:700;font-size:17px;margin:4px 0 2px}
+.code{color:var(--muted);font-size:14px}
+.where{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tag{border-radius:12px;padding:8px 12px;background:rgba(0,240,255,.08);border:1px solid var(--border);font-size:13px;color:var(--muted)}
+.tag b{display:block;font:800 22px/1.1 Orbitron,sans-serif;color:var(--text)}
+.tag.room b{color:var(--mag);text-shadow:0 0 16px rgba(255,46,204,.6)}
+.bench{display:flex;gap:6px;margin-top:12px;align-items:center}
+.bench i{flex:1;max-width:46px;height:30px;border-radius:7px;border:1px solid rgba(139,147,176,.35);background:rgba(139,147,176,.08);font:600 11px/28px 'JetBrains Mono',monospace;font-style:normal;text-align:center;color:#5b6486}
+.bench i.me{background:linear-gradient(135deg,var(--mag),var(--pur));border-color:var(--mag);color:#fff;box-shadow:0 0 18px rgba(255,46,204,.6)}
+.bench small{color:var(--muted);font-size:12px;margin-left:4px}
+.free{color:var(--muted);font-size:14px;font-style:italic}
+h2.sec{font:800 clamp(26px,4vw,40px)/1.1 Orbitron,sans-serif;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 22px}
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(16,22,44,.7);border:1px solid var(--border);margin-bottom:18px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;background:transparent;color:var(--muted);box-shadow:none;font-size:15px}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--cyan),var(--green));color:#04060f}
+.tt{display:grid;gap:12px}
+.slot{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;border-radius:18px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px)}
+.slot .d{font:700 17px/1.2 Orbitron,sans-serif}
+.slot .d span{display:block;font:500 13px Inter,sans-serif;color:var(--muted);margin-top:3px}
+.slot .t{font:700 14px 'JetBrains Mono',monospace;color:var(--green);white-space:nowrap;text-align:right}
+.slot .s{font-weight:600}.slot .s span{display:block;color:var(--muted);font-weight:500;font-size:14px}
+footer{padding:36px max(5vw,16px) 48px;border-top:1px solid var(--border);background:rgba(4,6,15,.85);text-align:center}
+.credit{font:700 18px/1.3 Orbitron,sans-serif}
+.credit span{background:linear-gradient(92deg,var(--cyan),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer p{margin:6px 0;color:var(--muted)}
+@media(max-width:600px){.slot{grid-template-columns:1fr;gap:6px}.slot .t{text-align:left}.finder{transform:none}nav .links a{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.day,.day:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="hall" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<nav aria-label="Sections">
+  <a class="brand" href="#find">CIE-3 <b>AI&nbsp;&amp;&nbsp;ML</b></a>
+  <div class="links"><a href="#find">Find my seat</a><a href="#timetable">Timetable</a><a href="#about">About</a></div>
+</nav>
+<main>
+  <section class="band hero" id="find">
+    <div class="wrap">
+      <div class="kicker">Dept. of Artificial Intelligence &amp; Machine Learning · DSCE</div>
+      <h1>CIE-3 Seating Arrangement</h1>
+      <p class="kicker" style="color:var(--mag);margin:0 0 6px">Designed by Prof. Aman Kumar · CIE Coordinator</p>
+      <p class="sub">3rd &amp; 5th Semester · 8th – 10th December 2026. Enter your USN to see every exam you write, with the date, time, room, bench and seat.</p>
+    </div>
+    <div class="wrap">
+      <form class="finder" id="form" autocomplete="off">
+        <label for="usn">Your USN</label>
+        <div class="row">
+          <input id="usn" name="usn" inputmode="text" spellcheck="false" placeholder="1DS25AI001" aria-describedby="hint" maxlength="14">
+          <button type="submit">Find my seat</button>
+        </div>
+        <p class="hint" id="hint">Diploma (DCET) students without a USN: enter your application number, e.g. 26UGDS0650.</p>
+        <div class="chips"><span class="chip"><b>137</b> students · 3rd sem</span><span class="chip"><b>66</b> students · 5th sem</span><span class="chip">Rooms <b>103 · 501 · 502 · 105 · 102</b></span></div>
+      </form>
+    </div>
+    <div class="wrap" id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="band" id="timetable">
+    <div class="wrap">
+      <h2 class="sec">Timetable</h2>
+      <p class="lead">Two slots a day: 9.15 – 10.45 AM and 1.45 – 3.15 PM.</p>
+      <div class="tabs" role="tablist" aria-label="Semester">
+        <button type="button" role="tab" id="tab3" aria-selected="true" aria-controls="tt">3rd Semester</button>
+        <button type="button" role="tab" id="tab5" aria-selected="false" aria-controls="tt">5th Semester</button>
+      </div>
+      <div class="tt" id="tt" role="tabpanel"></div>
+    </div>
+  </section>
+</main>
+<footer id="about">
+  <div class="credit">Designed by <span>Prof. Aman Kumar</span></div>
+  <p>CIE Coordinator · Department of AI &amp; ML, Dayananda Sagar College of Engineering, Bengaluru</p>
+  <p>If your seat looks wrong, contact the CIE Coordinator before the test.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const DATA={"III":[["1DS25AI001","Aarav Yadav",[[0,"103",1,1],[1,"103",1,1],[2,"103",1,1],[3,"103",1,1],[5,"103",1,1]]],["1DS25AI002","Aashlesha Singh Rajput",[[0,"103",1,3],[1,"103",1,3],[2,"103",1,3],[3,"103",1,3],[5,"103",1,3]]],["1DS25AI003","Abhishek D Bhat",[[0,"103",2,1],[1,"103",2,1],[2,"103",2,1],[3,"103",2,1],[5,"103",2,1]]],["1DS25AI004","Acharya Amartya Santosh",[[0,"103",2,3],[1,"103",2,3],[2,"103",2,3],[3,"103",2,3],[5,"103",2,3]]],["1DS25AI005","Aditya Aiholli",[[0,"103",3,1],[1,"103",3,1],[2,"103",3,1],[3,"103",3,1],[5,"103",3,1]]],["1DS25AI006","Aditya P Joshi",[[0,"103",3,3],[1,"103",3,3],[2,"103",3,3],[3,"103",3,3],[5,"103",3,3]]],["1DS25AI007","Ajitesh Udayagiri",[[0,"103",4,1],[1,"103",4,1],[2,"103",4,1],[3,"103",4,1],[5,"103",4,1]]],["1DS25AI008","Akshit Bhati",[[0,"103",4,3],[1,"103",4,3],[2,"103",4,3],[3,"103",4,3],[5,"103",4,3]]],["1DS25AI009","Ambuj Basudev",[[0,"103",5,1],[1,"103",5,1],[2,"103",5,1],[3,"103",5,1],[5,"103",5,1]]],["1DS25AI010","Amith Shetty M",[[0,"103",5,3],[1,"103",5,3],[2,"103",5,3],[3,"103",5,3],[5,"103",5,3]]],["1DS25AI011","Amrutha V Vaddar",[[0,"103",6,1],[1,"103",6,1],[2,"103",6,1],[3,"103",6,1],[5,"103",6,1]]],["1DS25AI012","Ananya Harish",[[0,"103",6,3],[1,"103",6,3],[2,"103",6,3],[3,"103",6,3],[5,"103",6,3]]],["1DS25AI013","Anjali",[[0,"103",7,1],[1,"103",7,1],[2,"103",7,1],[3,"103",7,1],[5,"103",7,1]]],["1DS25AI014","Annapurna N",[[0,"103",7,3],[1,"103",7,3],[2,"103",7,3],[3,"103",7,3],[5,"103",7,3]]],["1DS25AI015","Atharv Nimbalkar",[[0,"103",8,1],[1,"103",8,1],[2,"103",8,1],[3,"103",8,1],[5,"103",8,1]]],["1DS25AI016","Avyakth S Kadidal",[[0,"103",8,3],[1,"103",8,3],[2,"103",8,3],[3,"103",8,3],[5,"103",8,3]]],["1DS25AI017","Ayush Aditya",[[0,"103",9,1],[1,"103",9,1],[2,"103",9,1],[3,"103",9,1],[5,"103",9,1]]],["1DS25AI018","Ayush Anjan Choudhary",[[0,"103",9,3],[1,"103",9,3],[2,"103",9,3],[3,"103",9,3],[5,"103",9,3]]],["1DS25AI019","Ayush Kumar Rai",[[0,"103",10,1],[1,"103",10,1],[2,"103",10,1],[3,"103",10,1],[5,"103",10,1]]],["1DS25AI020","Ayushmann Sharma",[[0,"103",10,3],[1,"103",10,3],[2,"103",10,3],[3,"103",10,3],[5,"103",10,3]]],["1DS25AI021","Bapugonda",[[0,"103",11,1],[1,"103",11,1],[2,"103",11,1],[3,"103",11,1],[5,"103",11,1]]],["1DS25AI022","Basaveshwara S",[[0,"103",11,3],[1,"103",11,3],[2,"103",11,3],[3,"103",11,3],[5,"103",11,3]]],["1DS25AI023","Basavkumar",[[0,"103",12,1],[1,"103",12,1],[2,"103",12,1],[3,"103",12,1],[5,"103",12,1]]],["1DS25AI024","Charulatha P R",[[0,"103",12,3],[1,"103",12,3],[2,"103",12,3],[3,"103",12,3],[5,"103",12,3]]],["1DS25AI025","Chirag A P",[[0,"103",13,1],[1,"103",13,1],[2,"103",13,1],[3,"103",13,1],[5,"103",13,1]]],["1DS25AI026","Chitralekha",[[0,"103",13,3],[1,"103",13,3],[2,"103",13,3],[3,"103",13,3],[5,"103",13,3]]],["1DS25AI027","Darshan Jain",[[0,"103",14,1],[1,"103",14,1],[2,"103",14,1],[3,"103",14,1],[5,"103",14,1]]],["1DS25AI029","Devesh Jajodia",[[0,"103",14,3],[1,"103",14,3],[2,"103",14,3],[3,"103",14,3],[5,"103",14,3]]],["1DS25AI030","Dhanushree V B",[[0,"103",15,1],[1,"103",15,1],[2,"103",15,1],[3,"103",15,1],[5,"103",15,1]]],["1DS25AI031","Eliza Deb Roy",[[0,"103",15,3],[1,"103",15,3],[2,"103",15,3],[3,"103",15,3],[5,"103",15,3]]],["1DS25AI032","G Keshav Teja",[[0,"103",16,1],[1,"103",16,1],[2,"103",16,1],[3,"103",16,1],[5,"103",16,1]]],["1DS25AI033","Gagan H Gowda",[[0,"103",16,3],[1,"103",16,3],[2,"103",16,3],[3,"103",16,3],[5,"103",16,3]]],["1DS25AI034","Gayathri K S",[[0,"103",17,1],[1,"103",17,1],[2,"103",17,1],[3,"103",17,1],[5,"103",17,1]]],["1DS25AI035","Girish G",[[0,"103",17,3],[1,"103",17,3],[2,"103",17,3],[3,"103",17,3],[5,"103",17,3]]],["1DS25AI036","Gul Somani",[[0,"103",18,1],[1,"103",18,1],[2,"103",18,1],[3,"103",18,1],[5,"103",18,1]]],["1DS25AI037","Gummireddy Viswateja",[[0,"103",18,3],[1,"103",18,3],[2,"103",18,3],[3,"103",18,3],[5,"103",18,3]]],["1DS25AI038","Harsh Kumawat",[[0,"103",19,1],[1,"103",19,1],[2,"103",19,1],[3,"103",19,1],[5,"103",19,1]]],["1DS25AI039","Harshit Kumar Maurya",[[0,"103",19,3],[1,"103",19,3],[2,"103",19,3],[3,"103",19,3],[5,"103",19,3]]],["1DS25AI040","Irshad Ali S H",[[0,"103",20,1],[1,"103",20,1],[2,"103",20,1],[3,"103",20,1],[5,"103",20,1]]],["1DS25AI041","Jozia Raees",[[0,"103",20,3],[1,"103",20,3],[2,"103",20,3],[3,"103",20,3],[5,"103",20,3]]],["1DS25AI042","K Varun Kumar",[[0,"103",21,1],[1,"103",21,1],[2,"103",21,1],[3,"103",21,1],[5,"103",21,1]]],["1DS25AI043","Kailash P N",[[0,"103",21,3],[1,"103",21,3],[2,"103",21,3],[3,"103",21,3],[5,"103",21,3]]],["1DS25AI044","Kanmani R",[[0,"103",22,1],[1,"103",22,1],[2,"103",22,1],[3,"103",22,1],[5,"103",22,1]]],["1DS25AI045","Karthik B Srinivas",[[0,"103",22,3],[1,"103",22,3],[2,"103",22,3],[3,"103",22,3],[5,"103",22,3]]],["1DS25AI046","Karthika K S",[[0,"103",23,1],[1,"103",23,1],[2,"103",23,1],[3,"103",23,1],[5,"103",23,1]]],["1DS25AI047","Kashish Modi",[[0,"103",23,3],[1,"103",23,3],[2,"103",23,3],[3,"103",23,3],[5,"103",23,3]]],["1DS25AI048","Kishan Gowda M",[[0,"103",24,1],[1,"103",24,1],[2,"103",24,1],[3,"103",24,1],[5,"103",24,1]]],["1DS25AI049","Kishan K R",[[0,"103",24,3],[1,"103",24,3],[2,"103",24,3],[3,"103",24,3],[5,"103",24,3]]],["1DS25AI050","Krishna Arora",[[0,"103",25,1],[1,"103",25,1],[2,"103",25,1],[3,"103",25,1],[5,"103",25,1]]],["1DS25AI051","Kunal Kumar Singh",[[0,"103",25,3],[1,"103",25,3],[2,"103",25,3],[3,"103",25,3],[5,"103",25,3]]],["1DS25AI052","Lakshita Dhoni",[[0,"103",26,1],[1,"103",26,1],[2,"103",26,1],[3,"103",26,1],[5,"103",26,1]]],["1DS25AI053","Madan Patil",[[0,"103",26,3],[1,"103",26,3],[2,"103",26,3],[3,"103",26,3],[5,"103",26,3]]],["1DS25AI054","Mahesh N K",[[0,"103",27,1],[1,"103",27,1],[2,"103",27,1],[3,"103",27,1],[5,"103",27,1]]],["1DS25AI055","Mallikarjun Mahesh Jalagar",[[0,"103",27,3],[1,"103",27,3],[2,"103",27,3],[3,"103",27,3],[5,"103",27,3]]],["1DS25AI056","Manas Gupta Kesarla",[[0,"501",1,1],[1,"501",1,1],[2,"501",1,1],[3,"501",1,1],[5,"501",1,1]]],["1DS25AI057","Mayank Kumar",[[0,"501",1,3],[1,"501",1,3],[2,"501",1,3],[3,"501",1,3],[5,"501",1,3]]],["1DS25AI058","Meghana K",[[0,"501",2,1],[1,"501",2,1],[2,"501",2,1],[3,"501",2,1],[5,"501",2,1]]],["1DS25AI059","Mohith T M",[[0,"501",2,3],[1,"501",2,3],[2,"501",2,3],[3,"501",2,3],[5,"501",2,3]]],["1DS25AI060","Mukesh Gowda H M",[[0,"501",3,1],[1,"501",3,1],[2,"501",3,1],[3,"501",3,1],[5,"501",3,1]]],["1DS25AI061","N Sri Sai Mokshith",[[0,"501",3,3],[1,"501",3,3],[2,"501",3,3],[3,"501",3,3],[5,"501",3,3]]],["1DS25AI062","Naitik Jaiswal",[[0,"501",4,1],[1,"501",4,1],[2,"501",4,1],[3,"501",4,1],[5,"501",4,1]]],["1DS25AI063","Namratha M C",[[0,"501",4,3],[1,"501",4,3],[2,"501",4,3],[3,"501",4,3],[5,"501",4,3]]],["1DS25AI064","Nidhi Poptani",[[0,"501",5,1],[1,"501",5,1],[2,"501",5,1],[3,"501",5,1],[5,"501",5,1]]],["1DS25AI065","Nikhil",[[0,"501",5,3],[1,"501",5,3],[2,"501",5,3],[3,"501",5,3],[5,"501",5,3]]],["1DS25AI066","Niranjan S P",[[0,"501",6,1],[1,"501",6,1],[2,"501",6,1],[3,"501",6,1],[5,"501",6,1]]],["1DS25AI067","Nithyashree K L",[[0,"501",6,3],[1,"501",6,3],[2,"501",6,3],[3,"501",6,3],[5,"501",6,3]]],["1DS25AI068","Pallavi M V",[[0,"501",7,1],[1,"501",7,1],[2,"501",7,1],[3,"501",7,1],[5,"501",7,1]]],["1DS25AI069","Partha K P",[[0,"501",7,3],[1,"501",7,3],[2,"501",7,3],[3,"501",7,3],[5,"501",7,3]]],["1DS25AI070","Pavan Kumar R",[[0,"501",8,1],[1,"501",8,1],[2,"501",8,1],[3,"501",8,1],[5,"501",8,1]]],["1DS25AI071","Pavanakumar Sangamesh Myageri",[[0,"501",8,3],[1,"501",8,3],[2,"501",8,3],[3,"501",8,3],[5,"501",8,3]]],["1DS25AI072","Prasad Ravindranath Harugeri",[[0,"501",9,1],[1,"501",9,1],[2,"501",9,1],[3,"501",9,1],[5,"501",9,1]]],["1DS25AI073","Pratyush D K",[[0,"501",9,3],[1,"501",9,3],[2,"501",9,3],[3,"501",9,3],[5,"501",9,3]]],["1DS25AI074","Pravar Singh",[[0,"501",10,1],[1,"501",10,1],[2,"501",10,1],[3,"501",10,1],[5,"501",10,1]]],["1DS25AI075","Preetham K",[[0,"501",10,3],[1,"501",10,3],[2,"501",10,3],[3,"501",10,3],[5,"501",10,3]]],["1DS25AI076","Prince Lohiya",[[0,"501",11,1],[1,"501",11,1],[2,"501",11,1],[3,"501",11,1],[5,"501",11,1]]],["1DS25AI077","Prithvin Gowda B",[[0,"501",11,3],[1,"501",11,3],[2,"501",11,3],[3,"501",11,3],[5,"501",11,3]]],["1DS25AI078","Priyanshu",[[0,"501",12,1],[1,"501",12,1],[2,"501",12,1],[3,"501",12,1],[5,"501",12,1]]],["1DS25AI079","Priyanshu Chowdhary",[[0,"501",12,3],[1,"501",12,3],[2,"501",12,3],[3,"501",12,3],[5,"501",12,3]]],["1DS25AI080","Punith Kumar S V",[[0,"501",13,1],[1,"501",13,1],[2,"501",13,1],[3,"501",13,1],[5,"501",13,1]]],["1DS25AI081","R Varun Simhan",[[0,"501",13,3],[1,"501",13,3],[2,"501",13,3],[3,"501",13,3],[5,"501",13,3]]],["1DS25AI082","Raghav A Tallam",[[0,"501",14,1],[1,"501",14,1],[2,"501",14,1],[3,"501",14,1],[5,"501",14,1]]],["1DS25AI083","Rahul S",[[0,"501",14,3],[1,"501",14,3],[2,"501",14,3],[3,"501",14,3],[5,"501",14,3]]],["1DS25AI084","Ramya N H",[[0,"502",1,1],[1,"502",1,1],[2,"501",15,1],[3,"501",15,1],[5,"501",15,1]]],["1DS25AI085","Raviteja N",[[0,"502",1,3],[1,"502",1,3],[2,"501",15,3],[3,"501",15,3],[5,"501",15,3]]],["1DS25AI086","Renson Dsilva",[[0,"502",2,1],[1,"502",2,1],[2,"105",1,1],[3,"105",1,1],[5,"105",1,1]]],["1DS25AI087","Ridima Jain",[[0,"502",2,3],[1,"502",2,3],[2,"105",1,3],[3,"105",1,3],[5,"105",1,3]]],["1DS25AI088","Sai Pratham T",[[0,"502",3,1],[1,"502",3,1],[2,"105",2,1],[3,"105",2,1],[5,"105",2,1]]],["1DS25AI089","Sairam P Pednekar",[[0,"502",3,3],[1,"502",3,3],[2,"105",2,3],[3,"105",2,3],[5,"105",2,3]]],["1DS25AI090","Saket Kumar",[[0,"502",4,1],[1,"502",4,1],[2,"105",3,1],[3,"105",3,1],[5,"105",3,1]]],["1DS25AI091","Saloni Gupta",[[0,"502",4,3],[1,"502",4,3],[2,"105",3,3],[3,"105",3,3],[5,"105",3,3]]],["1DS25AI092","Samarth V Nayak",[[0,"502",5,1],[1,"502",5,1],[2,"105",4,1],[3,"105",4,1],[5,"105",4,1]]],["1DS25AI093","Sandeep B",[[0,"502",5,3],[1,"502",5,3],[2,"105",4,3],[3,"105",4,3],[5,"105",4,3]]],["1DS25AI094","Sangareddy",[[0,"502",6,1],[1,"502",6,1],[2,"105",5,1],[3,"105",5,1],[5,"105",5,1]]],["1DS25AI095","Shartaj J",[[0,"502",6,3],[1,"502",6,3],[2,"105",5,3],[3,"105",5,3],[5,"105",5,3]]],["1DS25AI096","Sharvani Ravishankara",[[0,"502",7,1],[1,"502",7,1],[2,"105",6,1],[3,"105",6,1],[5,"105",6,1]]],["1DS25AI097","Shivram Sulibhavi",[[0,"502",7,3],[1,"502",7,3],[2,"105",6,3],[3,"105",6,3],[5,"105",6,3]]],["1DS25AI098","Shourya",[[0,"502",8,1],[1,"502",8,1],[2,"105",7,1],[3,"105",7,1],[5,"105",7,1]]],["1DS25AI099","Shreedevi Rathoda",[[0,"502",8,3],[1,"502",8,3],[2,"105",7,3],[3,"105",7,3],[5,"105",7,3]]],["1DS25AI100","Shreyas N S",[[0,"502",9,1],[1,"502",9,1],[2,"105",8,1],[3,"105",8,1],[5,"105",8,1]]],["1DS25AI101","Shrisha G K",[[0,"502",9,3],[1,"502",9,3],[2,"105",8,3],[3,"105",8,3],[5,"105",8,3]]],["1DS25AI102","Shriyansh Raghav",[[0,"502",10,1],[1,"502",10,1],[2,"105",9,1],[3,"105",9,1],[5,"105",9,1]]],["1DS25AI103","Shubham Pant",[[0,"502",10,3],[1,"502",10,3],[2,"105",9,3],[3,"105",9,3],[5,"105",9,3]]],["1DS25AI104","Shubham Sharma",[[0,"502",11,1],[1,"502",11,1],[2,"105",10,1],[3,"105",10,1],[5,"105",10,1]]],["1DS25AI105","Sinchana A",[[0,"502",11,3],[1,"502",11,3],[2,"105",10,3],[3,"105",10,3],[5,"105",10,3]]],["1DS25AI106","Sirigi Shivani",[[0,"502",12,1],[1,"502",12,1],[2,"105",11,1],[3,"105",11,1],[5,"105",11,1]]],["1DS25AI107","Sneha",[[0,"502",12,3],[1,"502",12,3],[2,"105",11,3],[3,"105",11,3],[5,"105",11,3]]],["1DS25AI108","Sparsh Vikas",[[0,"502",13,1],[1,"502",13,1],[2,"105",12,1],[3,"105",12,1],[5,"105",12,1]]],["1DS25AI109","Spoorti Krishna Nadapurohit",[[0,"502",13,3],[1,"502",13,3],[2,"105",12,3],[3,"105",12,3],[5,"105",12,3]]],["1DS25AI110","Surakshan H N",[[0,"502",14,1],[1,"502",14,1],[2,"105",13,1],[3,"105",13,1],[5,"105",13,1]]],["1DS25AI111","Swaroop",[[0,"502",14,3],[1,"502",14,3],[2,"105",13,3],[3,"105",13,3],[5,"105",13,3]]],["1DS25AI112","Tanisha Mahesh Belagavi",[[0,"105",1,1],[1,"105",1,1],[2,"105",14,1],[3,"105",14,1],[5,"105",14,1]]],["1DS25AI113","Tanishq Kiran Nayak",[[0,"105",1,3],[1,"105",1,3],[2,"105",14,3],[3,"105",14,3],[5,"105",14,3]]],["1DS25AI114","Tejaswi P Hegde",[[0,"105",2,1],[1,"105",2,1],[2,"105",15,1],[3,"105",15,1],[5,"105",15,1]]],["1DS25AI115","Uday K R",[[0,"105",2,3],[1,"105",2,3],[2,"102",1,1],[3,"102",1,1],[5,"102",1,1]]],["1DS25AI116","Udith Gowda K S",[[0,"105",3,1],[1,"105",3,1],[2,"102",1,2],[3,"102",1,2],[5,"102",1,2]]],["1DS25AI117","Urukundappa M",[[0,"105",3,3],[1,"105",3,3],[2,"102",2,1],[3,"102",2,1],[5,"102",2,1]]],["1DS25AI118","V Kailash",[[0,"105",4,1],[1,"105",4,1],[2,"102",2,2],[3,"102",2,2],[5,"102",2,2]]],["1DS25AI119","V Suchet",[[0,"105",4,3],[1,"105",4,3],[2,"102",3,1],[3,"102",3,1],[5,"102",3,1]]],["1DS25AI120","Vankiripalli Mahammad Akheel",[[0,"105",5,1],[1,"105",5,1],[2,"102",3,2],[3,"102",3,2],[5,"102",3,2]]],["1DS25AI121","Varchas H V",[[0,"105",5,3],[1,"105",5,3],[2,"102",4,1],[3,"102",4,1],[5,"102",4,1]]],["1DS25AI122","Veginati Sanjana Harini",[[0,"105",6,1],[1,"105",6,1],[2,"102",4,2],[3,"102",4,2],[5,"102",4,2]]],["1DS25AI123","Venkatesh C",[[0,"105",6,3],[1,"105",6,3],[2,"102",5,1],[3,"102",5,1],[5,"102",5,1]]],["1DS25AI124","Vidya Toranagatti",[[0,"105",7,1],[1,"105",7,1],[2,"102",5,2],[3,"102",5,2],[5,"102",5,2]]],["1DS25AI125","Viraj",[[0,"105",7,3],[1,"105",7,3],[2,"102",6,1],[3,"102",6,1],[5,"102",6,1]]],["1DS25AI126","Yeluru Rishitha Reddy",[[0,"105",8,1],[1,"105",8,1],[2,"102",6,2],[3,"102",6,2],[5,"102",6,2]]],["26UGDS0650","Kunal",[[0,"105",8,3],[1,"105",8,3],[2,"102",7,1],[3,"102",7,1],[5,"102",7,1]]],["26UGDS0727","Harsha Deep Saa S",[[0,"105",9,1],[1,"105",9,1],[2,"102",7,2],[3,"102",7,2],[5,"102",7,2]]],["26UGDS0732","Chethan Gowda T L",[[0,"105",9,3],[1,"105",9,3],[2,"102",8,1],[3,"102",8,1],[5,"102",8,1]]],["26UGDS0685","Keerthi R",[[0,"105",10,1],[1,"105",10,1],[2,"102",8,2],[3,"102",8,2],[5,"102",8,2]]],["26UGDS1951","Jayashri Irappa Kerur",[[0,"105",10,3],[1,"105",10,3],[2,"102",9,1],[3,"102",9,1],[5,"102",9,1]]],["26UGDS0659","Ravishankar",[[0,"105",11,1],[1,"105",11,1],[2,"102",9,2],[3,"102",9,2],[5,"102",9,2]]],["26UGDS0679","Sahebagouda Hipparagi",[[0,"105",11,3],[1,"105",11,3],[2,"102",10,1],[3,"102",10,1],[5,"102",10,1]]],["26UGDS0718","Shobhitha C",[[0,"105",12,1],[1,"105",12,1],[2,"102",10,2],[3,"102",10,2],[5,"102",10,2]]],["26UGDS0733","Vinod Sadashiv Kittur",[[0,"105",12,3],[1,"105",12,3],[2,"102",11,1],[3,"102",11,1],[5,"102",11,1]]],["26UGDS2316","Pranith G",[[0,"105",13,1],[1,"105",13,1],[2,"102",11,2],[3,"102",11,2],[5,"102",11,2]]],["26UGDS2265","Suraj Kamat",[[0,"105",13,3],[1,"105",13,3],[2,"102",12,1],[3,"102",12,1],[5,"102",12,1]]],["1DS24AI016","Jainam Jain",[[0,"105",14,1],[1,"105",14,1],[2,"102",12,2],[3,"102",12,2],[5,"102",12,2]]]],"V":[["1DS24AI001","Abhishek A",[[0,"103",1,2],[1,"103",1,2],[2,"103",1,2],[3,"103",1,2],[4,"103",1,1],[5,"103",1,2]]],["1DS24AI002","Aditya Shome",[[0,"103",2,2],[1,"103",2,2],[2,"103",2,2],[3,"103",2,2],[4,"103",1,3],[5,"103",2,2]]],["1DS24AI003","Aneesh Nadgouda",[[0,"103",3,2],[1,"103",3,2],[2,"103",3,2],[3,"103",3,2],[4,"103",2,1],[5,"103",3,2]]],["1DS24AI004","Aniket Srivastava",[[0,"103",4,2],[1,"103",4,2],[2,"103",4,2],[3,"103",4,2],[4,"103",2,3],[5,"103",4,2]]],["1DS24AI005","Arpan S",[[0,"103",5,2],[1,"103",5,2],[2,"103",5,2],[3,"103",5,2],[4,"103",3,1],[5,"103",5,2]]],["1DS24AI006","Ashran Zayam Anche",[[0,"103",6,2],[1,"103",6,2],[2,"103",6,2],[3,"103",6,2],[4,"103",3,3],[5,"103",6,2]]],["1DS24AI007","Bandari Vikram",[[0,"103",7,2],[1,"103",7,2],[2,"103",7,2],[3,"103",7,2],[4,"103",4,1],[5,"103",7,2]]],["1DS24AI008","Bhimarav Rachappa Balikai",[[0,"103",8,2],[1,"103",8,2],[2,"103",8,2],[3,"103",8,2],[4,"103",4,3],[5,"103",8,2]]],["1DS24AI009","Cs Pratyusha",[[0,"103",9,2],[1,"103",9,2],[2,"103",9,2],[3,"103",9,2],[4,"103",5,1],[5,"103",9,2]]],["1DS24AI010","Chaitanya Vikas Mahajan",[[0,"103",10,2],[1,"103",10,2],[2,"103",10,2],[3,"103",10,2],[4,"103",5,3],[5,"103",10,2]]],["1DS24AI011","Channaveer S",[[0,"103",11,2],[1,"103",11,2],[2,"103",11,2],[3,"103",11,2],[4,"103",6,1],[5,"103",11,2]]],["1DS24AI012","D N Harith",[[0,"103",12,2],[1,"103",12,2],[2,"103",12,2],[3,"103",12,2],[4,"103",6,3],[5,"103",12,2]]],["1DS24AI013","Dhanush S L",[[0,"103",13,2],[1,"103",13,2],[2,"103",13,2],[3,"103",13,2],[4,"103",7,1],[5,"103",13,2]]],["1DS24AI014","Dhruv Ravindra Pajai",[[0,"103",14,2],[1,"103",14,2],[2,"103",14,2],[3,"103",14,2],[4,"103",7,3],[5,"103",14,2]]],["1DS24AI015","Gowri Simha",[[0,"103",15,2],[1,"103",15,2],[2,"103",15,2],[3,"103",15,2],[4,"103",8,1],[5,"103",15,2]]],["1DS24AI017","Jeevan A E",[[0,"103",16,2],[1,"103",16,2],[2,"103",16,2],[3,"103",16,2],[4,"103",8,3],[5,"103",16,2]]],["1DS24AI018","K Venugopal",[[0,"103",17,2],[1,"103",17,2],[2,"103",17,2],[3,"103",17,2],[4,"103",9,1],[5,"103",17,2]]],["1DS24AI019","Kavita",[[0,"103",18,2],[1,"103",18,2],[2,"103",18,2],[3,"103",18,2],[4,"103",9,3],[5,"103",18,2]]],["1DS24AI020","Sorathia Krina Apoorva",[[0,"103",19,2],[1,"103",19,2],[2,"103",19,2],[3,"103",19,2],[4,"103",10,1],[5,"103",19,2]]],["1DS24AI021","Lakshita Didwania",[[0,"103",20,2],[1,"103",20,2],[2,"103",20,2],[3,"103",20,2],[4,"103",10,3],[5,"103",20,2]]],["1DS24AI022","Lakshmi Nidhi Reddy Buchi",[[0,"103",21,2],[1,"103",21,2],[2,"103",21,2],[3,"103",21,2],[4,"103",11,1],[5,"103",21,2]]],["1DS24AI023","Likhita H",[[0,"103",22,2],[1,"103",22,2],[2,"103",22,2],[3,"103",22,2],[4,"103",11,3],[5,"103",22,2]]],["1DS24AI024","Manan K",[[0,"103",23,2],[1,"103",23,2],[2,"103",23,2],[3,"103",23,2],[4,"103",12,1],[5,"103",23,2]]],["1DS24AI025","Manasi Sandeep",[[0,"103",24,2],[1,"103",24,2],[2,"103",24,2],[3,"103",24,2],[4,"103",12,3],[5,"103",24,2]]],["1DS24AI026","Manaswini K V",[[0,"103",25,2],[1,"103",25,2],[2,"103",25,2],[3,"103",25,2],[4,"103",13,1],[5,"103",25,2]]],["1DS24AI027","Mayank Batham",[[0,"103",26,2],[1,"103",26,2],[2,"103",26,2],[3,"103",26,2],[4,"103",13,3],[5,"103",26,2]]],["1DS24AI028","N Moushmika",[[0,"103",27,2],[1,"103",27,2],[2,"103",27,2],[3,"103",27,2],[4,"103",14,1],[5,"103",27,2]]],["1DS24AI029","Nadhiya B",[[0,"501",1,2],[1,"501",1,2],[2,"501",1,2],[3,"501",1,2],[4,"103",14,3],[5,"501",1,2]]],["1DS24AI030","Namrata Sarmah",[[0,"501",2,2],[1,"501",2,2],[2,"501",1,4],[3,"501",1,4],[4,"103",15,1],[5,"501",1,4]]],["1DS24AI031","Narjis Tabbassum",[[0,"501",3,2],[1,"501",3,2],[2,"501",2,2],[3,"501",2,2],[4,"103",15,3],[5,"501",2,2]]],["1DS24AI032","Piyush Gehlot",[[0,"501",4,2],[1,"501",4,2],[2,"501",2,4],[3,"501",2,4],[4,"103",16,1],[5,"501",2,4]]],["1DS24AI033","Poorvi Shivaram Gayatri",[[0,"501",5,2],[1,"501",5,2],[2,"501",3,2],[3,"501",3,2],[4,"103",16,3],[5,"501",3,2]]],["1DS24AI034","Prajwal P",[[0,"501",6,2],[1,"501",6,2],[2,"501",3,4],[3,"501",3,4],[4,"103",17,1],[5,"501",3,4]]],["1DS24AI035","Pramod Kumar",[[0,"501",7,2],[1,"501",7,2],[2,"501",4,2],[3,"501",4,2],[4,"103",17,3],[5,"501",4,2]]],["1DS24AI036","Pranesh R",[[0,"501",8,2],[1,"501",8,2],[2,"501",4,4],[3,"501",4,4],[4,"103",18,1],[5,"501",4,4]]],["1DS24AI037","Pratham K",[[0,"501",9,2],[1,"501",9,2],[2,"501",5,2],[3,"501",5,2],[4,"103",18,3],[5,"501",5,2]]],["1DS24AI038","Raghav Bhardwaj",[[0,"501",10,2],[1,"501",10,2],[2,"501",5,4],[3,"501",5,4],[4,"103",19,1],[5,"501",5,4]]],["1DS24AI039","Raghav Shah",[[0,"501",11,2],[1,"501",11,2],[2,"501",6,2],[3,"501",6,2],[4,"103",19,3],[5,"501",6,2]]],["1DS24AI040","Rahul C N",[[0,"501",12,2],[1,"501",12,2],[2,"501",6,4],[3,"501",6,4],[4,"501",1,1],[5,"501",6,4]]],["1DS24AI041","Renuka",[[0,"501",13,2],[1,"501",13,2],[2,"501",7,2],[3,"501",7,2],[4,"501",1,3],[5,"501",7,2]]],["1DS24AI042","Reythem Kalra",[[0,"502",1,2],[1,"502",1,2],[2,"501",7,4],[3,"501",7,4],[4,"501",2,1],[5,"501",7,4]]],["1DS24AI043","Roshan Kumar C",[[0,"502",2,2],[1,"502",2,2],[2,"501",8,2],[3,"501",8,2],[4,"501",2,3],[5,"501",8,2]]],["1DS24AI044","Sai Darshan Yecham",[[0,"502",3,2],[1,"502",3,2],[2,"501",8,4],[3,"501",8,4],[4,"501",3,1],[5,"501",8,4]]],["1DS24AI045","Sai Kumar",[[0,"502",4,2],[1,"502",4,2],[2,"501",9,2],[3,"501",9,2],[4,"501",3,3],[5,"501",9,2]]],["1DS24AI046","Sanjitha S Varamballi",[[0,"502",5,2],[1,"502",5,2],[2,"501",9,4],[3,"501",9,4],[4,"501",4,1],[5,"501",9,4]]],["1DS24AI047","Shreyas Ratnakar Naik",[[0,"502",6,2],[1,"502",6,2],[2,"501",10,2],[3,"501",10,2],[4,"501",4,3],[5,"501",10,2]]],["1DS24AI048","Shritej Sudhir Bangodi",[[0,"502",7,2],[1,"502",7,2],[2,"501",10,4],[3,"501",10,4],[4,"501",5,1],[5,"501",10,4]]],["1DS24AI049","Shuvam Pal",[[0,"502",8,2],[1,"502",8,2],[2,"501",11,2],[3,"501",11,2],[4,"501",5,3],[5,"501",11,2]]],["1DS24AI050","Sougandh Shreeshail Bettad",[[0,"502",9,2],[1,"502",9,2],[2,"501",11,4],[3,"501",11,4],[4,"501",6,1],[5,"501",11,4]]],["1DS24AI051","Spoorthi",[[0,"502",10,2],[1,"502",10,2],[2,"501",12,2],[3,"501",12,2],[4,"501",6,3],[5,"501",12,2]]],["1DS24AI052","Sudhanshu D Patel",[[0,"502",11,2],[1,"502",11,2],[2,"501",12,4],[3,"501",12,4],[4,"501",7,1],[5,"501",12,4]]],["1DS24AI053","Sukanya Rudragouda Patil",[[0,"502",12,2],[1,"502",12,2],[2,"501",13,2],[3,"501",13,2],[4,"501",7,3],[5,"501",13,2]]],["1DS24AI055","T Yogesh",[[0,"502",13,2],[1,"502",13,2],[2,"501",13,4],[3,"501",13,4],[4,"501",8,1],[5,"501",13,4]]],["1DS24AI056","Tejaswini K P",[[0,"105",1,2],[1,"105",1,2],[2,"501",14,2],[3,"501",14,2],[4,"501",8,3],[5,"501",14,2]]],["1DS24AI057","Thota Sai Venkata Krishna Surya Dhanush",[[0,"105",2,2],[1,"105",2,2],[2,"501",14,4],[3,"501",14,4],[4,"501",9,1],[5,"501",14,4]]],["1DS24AI058","Ullagaddi Arpitha",[[0,"105",3,2],[1,"105",3,2],[2,"105",1,2],[3,"105",1,2],[4,"501",9,3],[5,"105",1,2]]],["1DS24AI059","Vignesh Sindhe",[[0,"105",4,2],[1,"105",4,2],[2,"105",2,2],[3,"105",2,2],[4,"501",10,1],[5,"105",2,2]]],["1DS24AI060","Vishwa Chandrappa Bytappanavar",[[0,"105",5,2],[1,"105",5,2],[2,"105",3,2],[3,"105",3,2],[4,"501",10,3],[5,"105",3,2]]],["1DS25AI400","Bhagyashree Shegunasi",[[0,"105",6,2],[1,"105",6,2],[2,"105",4,2],[3,"105",4,2],[4,"501",11,1],[5,"105",4,2]]],["1DS25AI401","Nagesh K",[[0,"105",7,2],[1,"105",7,2],[2,"105",5,2],[3,"105",5,2],[4,"501",11,3],[5,"105",5,2]]],["1DS25AI402","Sahana S",[[0,"105",8,2],[1,"105",8,2],[2,"105",6,2],[3,"105",6,2],[4,"501",12,1],[5,"105",6,2]]],["1DS25AI403","Tharungowda N K",[[0,"105",9,2],[1,"105",9,2],[2,"105",7,2],[3,"105",7,2],[4,"501",12,3],[5,"105",7,2]]],["1DS25AI404","Uday K S",[[0,"105",10,2],[1,"105",10,2],[2,"105",8,2],[3,"105",8,2],[4,"501",13,1],[5,"105",8,2]]],["1DS25AI405","Vardhan Reddy N S",[[0,"105",11,2],[1,"105",11,2],[2,"105",9,2],[3,"105",9,2],[4,"501",13,3],[5,"105",9,2]]],["1DS25AI406","Vasanthanaik L",[[0,"105",12,2],[1,"105",12,2],[2,"105",10,2],[3,"105",10,2],[4,"501",14,1],[5,"105",10,2]]],["1DS25AI407","Yatin Kumar S",[[0,"105",13,2],[1,"105",13,2],[2,"105",11,2],[3,"105",11,2],[4,"501",14,3],[5,"105",11,2]]]]};
+const SLOTS=[
+ {d:'Tue, 8 Dec',day:'08',dl:'Day 1',t:'9.15 – 10.45 AM'},
+ {d:'Tue, 8 Dec',day:'08',dl:'Day 1',t:'1.45 – 3.15 PM'},
+ {d:'Wed, 9 Dec',day:'09',dl:'Day 2',t:'9.15 – 10.45 AM'},
+ {d:'Wed, 9 Dec',day:'09',dl:'Day 2',t:'1.45 – 3.15 PM'},
+ {d:'Thu, 10 Dec',day:'10',dl:'Day 3',t:'9.15 – 10.45 AM'},
+ {d:'Thu, 10 Dec',day:'10',dl:'Day 3',t:'1.45 – 3.15 PM'}];
+const SUB={III:{0:['Mathematics-A','1BMAT301B'],1:['Machine Learning','1BAI302'],2:['Data Structures and Application','1BAI303'],3:['Operating Systems','1BAI304'],5:['Computer Organization and Architecture','1BAI305']},
+ V:{0:['Data Science','22AI51'],1:['Advance Machine Learning','22AI52'],2:['Natural Language Processing','22AI53'],3:['Applied Linear Algebra in ML / Computer Networks and Communication','22AI551 / 22AI552'],4:['Research Methodology and IPR','22RM56'],5:['Environmental Studies','22ES57']}};
+const SEATS={'103':3,'501':4,'502':4,'105':3,'102':2};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const idx=new Map();
+for(const sem of ['III','V'])for(const [u,n,ss] of DATA[sem])idx.set(u.toUpperCase(),{u,n,ss,sem});
+const benchSeats=(room,bench)=>{if(room==='105'&&bench===15)return 2;if((room==='501'||room==='502')&&bench===15)return 3;return SEATS[room]||3};
+const res=document.getElementById('result'),inp=document.getElementById('usn');
+function show(q){
+  q=(q||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!q){res.innerHTML='';return}
+  const s=idx.get(q);
+  if(!s){res.innerHTML=`<div class="err"><b>No match for ${esc(q)}.</b> Check the USN (for example 1DS25AI001) or your Diploma application number. If it is correct, contact the CIE Coordinator.</div>`;window.hallFocus&&window.hallFocus(null);return}
+  try{localStorage.setItem('cie3usn',q)}catch(e){}
+  const semName=s.sem==='III'?'3rd Semester':'5th Semester';
+  const byDay={};
+  for(const [i,room,bench,seat] of s.ss)(byDay[SLOTS[i].day]=byDay[SLOTS[i].day]||[]).push({i,room,bench,seat});
+  const days=['08','09','10'].map(dd=>{
+    const list=byDay[dd]||[];const first=SLOTS.find(x=>x.day===dd);
+    const body=list.length?list.map(e=>{
+      const sl=SLOTS[e.i],sb=SUB[s.sem][e.i],n=benchSeats(e.room,e.bench);
+      const seats=Array.from({length:n},(_,k)=>`<i class="${k+1===e.seat?'me':''}" aria-hidden="true">S${k+1}</i>`).join('');
+      return `<div class="exam"><div class="time">${esc(sl.t)}</div><div class="subj">${esc(sb[0])}</div><div class="code">${esc(sb[1])}</div>
+        <div class="where"><div class="tag room">Room<b>${esc(e.room)}</b></div><div class="tag">Bench<b>${e.bench}${e.room!=='103'&&e.room!=='102'&&e.bench===15&&e.room!=='105'?' (extra)':''}</b></div><div class="tag">Seat<b>${e.seat}</b></div></div>
+        <div class="bench">${seats}<small>your seat on bench ${e.bench}</small></div></div>`}).join(''):`<p class="free">No exam for you on this day.</p>`;
+    return `<article class="day"><h3>${esc(first.dl)}<span>${esc(first.d)} 2026</span></h3>${body}</article>`}).join('');
+  const ini=s.n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  res.innerHTML=`<div class="who"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div><h2>${esc(s.n)}</h2><p>${esc(s.u)} · ${semName} · ${s.ss.length} exams</p></div></div><div class="days">${days}</div>`;
+  window.hallFocus&&window.hallFocus(s.ss[0]);
+}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();show(inp.value);res.scrollIntoView({block:'start'})});
+const tt=document.getElementById('tt'),t3=document.getElementById('tab3'),t5=document.getElementById('tab5');
+function renderTT(sem){
+  t3.setAttribute('aria-selected',sem==='III');t5.setAttribute('aria-selected',sem==='V');
+  tt.innerHTML=SLOTS.map((sl,i)=>{const sb=SUB[sem][i];
+    return `<div class="slot"><div class="d">${esc(sl.d)}<span>${esc(sl.dl)}</span></div><div class="s">${sb?esc(sb[0]):'<span>No exam</span>'}${sb?`<span>${esc(sb[1])}</span>`:''}</div><div class="t">${esc(sl.t)}</div></div>`}).join('')}
+t3.addEventListener('click',()=>renderTT('III'));t5.addEventListener('click',()=>renderTT('V'));
+for(const b of [t3,t5])b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const o=b===t3?t5:t3;o.focus();o.click()}});
+renderTT('III');
+try{const last=localStorage.getItem('cie3usn');if(last){inp.value=last}}catch(e){}
+
+/* 3D exam hall */
+const cv=document.getElementById('hall');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.THREE){
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x04060f,0.045);
+  const cam=new THREE.PerspectiveCamera(55,1,0.1,200);
+  const hall=new THREE.Group();scene.add(hall);
+  const deskGeo=new THREE.BoxGeometry(2.2,0.18,0.9),legGeo=new THREE.BoxGeometry(0.08,0.7,0.08);
+  const edges=new THREE.EdgesGeometry(deskGeo);
+  const cyan=new THREE.Color(0x00f0ff),mag=new THREE.Color(0xff2ecc);
+  const desks=[];
+  const ROWS=9,COLS=5;
+  for(let z=0;z<ROWS;z++)for(let x=0;x<COLS;x++){
+    const g=new THREE.Group();
+    const top=new THREE.Mesh(deskGeo,new THREE.MeshBasicMaterial({color:0x0b1430,transparent:true,opacity:.85}));
+    const line=new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color:cyan.clone(),transparent:true,opacity:.75}));
+    g.add(top,line);
+    for(const [lx,lz] of [[-1,-.38],[1,-.38],[-1,.38],[1,.38]]){const l=new THREE.Mesh(legGeo,new THREE.MeshBasicMaterial({color:0x1b2a55}));l.position.set(lx,-.38,lz);g.add(l)}
+    g.position.set((x-(COLS-1)/2)*3.2,0,-z*2.4);g.userData={line,base:Math.random()*6.28};
+    hall.add(g);desks.push(g)}
+  const grid=new THREE.GridHelper(80,80,0x7b2eff,0x1a1f3d);grid.position.y=-.75;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+  const pg=new THREE.BufferGeometry(),N=700,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*60;pos[i*3+1]=Math.random()*18;pos[i*3+2]=-Math.random()*50+6}
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x8fdcff,size:.06,transparent:true,opacity:.7}));scene.add(stars);
+  let focus=-1;
+  window.hallFocus=e=>{focus=e?((e[2]-1)%ROWS)*COLS+((e[3]-1)%COLS):-1};
+  function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  addEventListener('resize',size);size();
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  const clock=new THREE.Clock();
+  function frame(){
+    const t=clock.getElapsedTime(),sy=scrollY/innerHeight;
+    cam.position.set(Math.sin(t*.08)*4+mx*2,5.2-my*1.2+sy*.8,8-sy*3);
+    cam.lookAt(0,0,-8);
+    desks.forEach((g,i)=>{const on=i===focus;const u=g.userData;
+      g.position.y=Math.sin(t*1.1+u.base)*.08+(on?.55+Math.sin(t*3)*.12:0);
+      u.line.material.color.copy(on?mag:cyan);u.line.material.opacity=on?1:.45+Math.sin(t*1.6+u.base)*.25});
+    stars.rotation.y=t*.01;
+    r.render(scene,cam);
+    if(!reduce)requestAnimationFrame(frame)}
+  frame();
+  if(reduce)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+}
+const q=inp.value;if(q)show(q);
+}
+</script>
+</body>
+</html>
