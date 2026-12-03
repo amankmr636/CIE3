@@ -114,7 +114,7 @@ footer p{margin:6px 0;color:var(--muted)}
       <div class="kicker">Dept. of Artificial Intelligence &amp; Machine Learning · DSCE</div>
       <h1>CIE-3 Seating Arrangement</h1>
       <p class="kicker" style="color:var(--mag);margin:0 0 6px">Designed by Prof. Aman Kumar · CIE Coordinator</p>
-      <p class="sub">3rd &amp; 5th Semester · 8th – 10th December 2026. Enter your USN to see every exam you write, with the date, time, room, bench and seat.</p>
+      <p class="sub">3rd &amp; 5th Semester · 8th – 10th December 2026. Enter your USN to see every exam you write, with the date, time, room and seat.</p>
     </div>
     <div class="wrap">
       <form class="finder" id="form" autocomplete="off">
@@ -181,8 +181,8 @@ function show(q){
       const sl=SLOTS[e.i],sb=SUB[s.sem][e.i],n=benchSeats(e.room,e.bench);
       const seats=Array.from({length:n},(_,k)=>`<i class="${k+1===e.seat?'me':''}" aria-hidden="true">S${k+1}</i>`).join('');
       return `<div class="exam"><div class="time">${esc(sl.t)}</div><div class="subj">${esc(sb[0])}</div><div class="code">${esc(sb[1])}</div>
-        <div class="where"><div class="tag room">Room<b>${esc(e.room)}</b></div><div class="tag">Bench<b>${e.bench}${e.room!=='103'&&e.room!=='102'&&e.bench===15&&e.room!=='105'?' (extra)':''}</b></div><div class="tag">Seat<b>${e.seat}</b></div></div>
-        <div class="bench">${seats}<small>your seat on bench ${e.bench}</small></div></div>`}).join(''):`<p class="free">No exam for you on this day.</p>`;
+        <div class="where"><div class="tag room">Room<b>${esc(e.room)}</b></div><div class="tag">Seat<b>${e.seat}</b></div></div>
+        <div class="bench">${seats}<small>your seat</small></div></div>`}).join(''):`<p class="free">No exam for you on this day.</p>`;
     return `<article class="day"><h3>${esc(first.dl)}<span>${esc(first.d)} 2026</span></h3>${body}</article>`}).join('');
   const ini=s.n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   res.innerHTML=`<div class="who"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div><h2>${esc(s.n)}</h2><p>${esc(s.u)} · ${semName} · ${s.ss.length} exams</p></div></div><div class="days">${days}</div>`;
