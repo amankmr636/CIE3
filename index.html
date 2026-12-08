@@ -259,7 +259,8 @@ const LAYOUT={
          map:b=>b===15?{extra:true}:{r:Math.floor((b-1)/7),k:(b-1)%7}},
   '105':{rows:[{n:7,p:4,max:3},{n:8,p:4,max:3,first:3}],
          map:b=>b<=7?{r:0,k:b-1}:{r:1,k:b-8}},
-  '102':null /* layout to be added */
+  '102':{rows:[{n:4,p:3,max:2},{n:3,p:3,max:2},{n:5,p:3,max:2}],
+         map:b=>b<=4?{r:0,k:b-1}:b<=7?{r:1,k:b-5}:{r:2,k:b-8}}
 };
 const ROWNAME=(room,r)=>{const n=LAYOUT[room].rows.length;
   if(n===3)return['left row','middle row','right row'][r];
@@ -365,7 +366,7 @@ const R3=(()=>{
     L.rows.forEach((row,r)=>{
       for(let k=0;k<row.n;k++){
         const p=(row.first&&k===0)?row.first:row.p,use=Math.min(p,row.max||p);
-        const bno=(room==='105')?(r===0?k+1:k+8):(r*L.rows[0].n+k+1);
+        const bno=L.rows.slice(0,r).reduce((a,x)=>a+x.n,0)+k+1;
         const isM=mine&&!mine.extra&&mine.r===r&&mine.k===k;
         addBench(cx[r]-(rowW[r]-(p*SW+.16))/2,k*PITCH,p,use,bno,'B'+(k+1),isM,seat);
       }
@@ -421,10 +422,10 @@ const R3=(()=>{
       if(L.extra)h+=`<div class="p2x"${L.extra.r===r?'':' style="visibility:hidden" aria-hidden="true"'}>${bh(15,L.extra.p,'Extra bench',L.extra.r===r&&mine&&mine.extra)}</div>`;
       h+=`<h4>ROW ${r+1}</h4>`;
       for(let k=0;k<row.n;k++){const p=(row.first&&k===0)?row.first:row.p,use=Math.min(p,row.max||p);
-        const bno=room==='105'?(r===0?k+1:k+8):(r*L.rows[0].n+k+1);
+        const bno=L.rows.slice(0,r).reduce((a,x)=>a+x.n,0)+k+1;
         h+=bh(bno,use,'B'+(k+1),mine&&!mine.extra&&mine.r===r&&mine.k===k)}
       return h+`</div>`}).join('');
-    const note=L.rows.some(r=>r.max&&r.max<r.p)?'<div class="p2back">Row 2 Bench 1 has 3 seats; all other benches here are 4-seaters. At most 3 students sit on any bench (left corner, middle, right corner).</div>':'';
+    const note=room==='105'?'<div class="p2back">Row 2 Bench 1 has 3 seats; all other benches here are 4-seaters. At most 3 students sit on any bench (left corner, middle, right corner).</div>':room==='102'?'<div class="p2back">All benches here are 3-seaters. 2 students per bench: left and right corners, middle seat empty.</div>':'';
     return `<div class="p2"><div class="p2board">BOARD · FRONT<span>ROOM ${room}</span></div><div class="p2lr"><span>◀ LEFT SIDE</span><span>RIGHT SIDE ▶</span></div><div class="p2mid"><span class="p2side">LEFT SIDE</span><div class="p2rows">${rows}</div><span class="p2side r">RIGHT SIDE</span></div><div class="p2back">▼ BACK of room</div>${note}</div>`;
   }
   function setMode(m,e){mode=m;try{localStorage.setItem('cie3view',m)}catch(_){}
@@ -477,7 +478,7 @@ function show(q){
       const how=!bi?'':bi.extra?`Extra bench <span>· at the front, in front of Row 1 (left row, facing the board)</span>`:`Row ${bi.r+1} = ${ROWNAME(e.room,bi.r)} <span>(facing the board)</span> · Bench ${bi.k+1} <span>from the front</span>`;
       return `<div class="exam"><div class="time">${esc(sl.t)}</div><div class="subj">${esc(sb[0])}</div><div class="code">${esc(sb[1])}</div>
         <div class="where"><div class="tag room">Room<b>${esc(e.room)}</b></div>${bi&&!bi.extra?`<div class="tag">Row<b>${esc(pt.row)}</b></div>`:''}<div class="tag">Bench<b${bi&&bi.extra?' style="font-size:17px"':''}>${esc(pt.bench)}</b></div><div class="tag seat">Seat<b>${esc(pt.seat)}</b></div></div>
-        <div class="bench">${seats}<small>your seat${bi&&bi.p===4&&bi.use===3?' · 4-seater, max 3':''}</small></div>
+        <div class="bench">${seats}<small>your seat${bi&&bi.p===4&&bi.use===3?' · 4-seater, max 3':bi&&bi.p===3&&bi.use===2?' · middle seat empty':''}</small></div>
         ${how?`<p class="howto">${how}</p>`:''}
         <button type="button" class="v3" data-slot="${e.i}">See my seat in 3D</button></div>`}).join(''):`<p class="free">No exam for you on this day.</p>`;
     return `<article class="day"><h3>${esc(first.dl)}<span>${esc(first.d)} 2026</span></h3>${body}</article>`}).join('');
