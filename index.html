@@ -76,6 +76,56 @@ button:hover{filter:brightness(1.08)}button:focus-visible{outline:2px solid #fff
 .bench i.me{background:linear-gradient(135deg,var(--mag),var(--pur));border-color:var(--mag);color:#fff;box-shadow:0 0 18px rgba(255,46,204,.6)}
 .bench small{color:var(--muted);font-size:12px;margin-left:4px}
 .free{color:var(--muted);font-size:14px;font-style:italic}
+.tag.seat b{font:800 17px/1.25 Inter,sans-serif;color:var(--green)}
+.howto{margin:10px 0 0;font-size:14px;color:var(--text)}
+.howto span{color:var(--muted)}
+.v3{min-height:42px;padding:0 16px;margin-top:12px;font-size:14px;border-radius:12px;background:linear-gradient(135deg,var(--mag),var(--pur));color:#fff;box-shadow:0 0 18px rgba(255,46,204,.35)}
+#r3{margin-top:22px;border-radius:22px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(12px);padding:clamp(14px,2.4vw,22px)}
+#r3 h3{margin:0 0 4px;font:700 clamp(18px,2.4vw,22px)/1.2 Orbitron,sans-serif;color:var(--cyan)}
+#r3 .lead{margin:0 0 14px;font-size:14px}
+.r3tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.r3tabs button{min-height:44px;padding:6px 14px;border-radius:12px;font-size:14px;line-height:1.2;background:rgba(4,6,15,.6);color:var(--muted);border:1px solid var(--border);box-shadow:none;text-align:left}
+.r3tabs button span{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.r3tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--cyan),var(--green));color:#04060f;border-color:transparent}
+.r3tabs button[aria-selected=true] span{color:#04060f}
+.r3dir{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(255,46,204,.08);border:1px solid rgba(255,46,204,.4);margin-bottom:12px}
+.r3dir b{font-size:14px;color:var(--mag)}.r3dir span{font-size:16px;font-weight:600}
+.r3stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+#r3cv{display:block;width:100%;height:clamp(360px,58vw,560px);touch-action:none;background:#070b1a}
+.r3v{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.r3v button{min-height:38px;padding:0 12px;font-size:13px;border-radius:10px;background:rgba(4,6,15,.8);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.r3v button[aria-pressed=true]{background:var(--cyan);color:#04060f}
+.r3msg{padding:40px 18px;text-align:center;color:var(--muted)}
+.r3key{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.r3key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.r3note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.r3mode{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(4,6,15,.6);border:1px solid var(--border);margin-bottom:10px}
+.r3mode button{min-height:40px;padding:0 18px;border-radius:9px;font-size:14px;background:transparent;color:var(--muted);box-shadow:none}
+.r3mode button[aria-pressed=true]{background:linear-gradient(135deg,var(--cyan),var(--green));color:#04060f}
+.r2d{padding:14px 10px 16px;overflow-x:auto;background:#070b1a}
+.p2{min-width:max-content;margin:0 auto;display:grid;justify-items:center;gap:10px}
+.p2board{width:100%;max-width:520px;text-align:center;padding:8px;border-radius:8px;background:#10402f;border:1px solid #39ffb0;color:#39ffb0;font:800 14px Orbitron,sans-serif;letter-spacing:.05em}
+.p2board span{display:block;color:#fff;font-size:12px;margin-top:2px}
+.p2mid{display:flex;align-items:center;gap:10px}
+.p2side{writing-mode:vertical-rl;transform:rotate(180deg);font:800 13px Orbitron,sans-serif;color:var(--cyan);letter-spacing:.1em}
+.p2side.r{transform:none}
+.p2rows{display:flex;gap:26px;align-items:flex-start}
+.p2row{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.p2row h4{margin:0 0 2px;align-self:center;font:800 12px Orbitron,sans-serif;color:var(--cyan);padding:3px 10px;border:1px solid var(--border);border-radius:999px}
+.p2b{display:flex;align-items:center;gap:5px}
+.p2n{width:30px;text-align:right;font:700 11px 'JetBrains Mono',monospace;color:#9aa3c2}
+.p2bench{display:flex;gap:3px;padding:3px;border-radius:6px;background:#2a3b74;border:1px solid #3b4a80}
+.p2bench.me{background:#5a1a6e;border-color:var(--mag);box-shadow:0 0 14px rgba(255,46,204,.45)}
+.p2s{width:28px;height:22px;border-radius:4px;background:#2b3354;display:grid;place-items:center;font:700 9px Inter,sans-serif;color:#6f7aa3}
+.p2s.t{background:#0f7f8f;color:#bff6ff}
+.p2s.y{background:var(--mag);color:#fff;box-shadow:0 0 10px var(--mag);font-size:9px}
+.p2x{align-self:flex-start;margin-bottom:6px}
+.p2x .p2n{width:auto;color:#ffd2f3}
+.p2back{font:600 12px Inter,sans-serif;color:var(--muted)}
+.p2lr{display:none;width:100%;justify-content:space-between;font:800 11px Orbitron,sans-serif;color:var(--cyan)}
+@media(max-width:600px){.r2d{padding:12px 4px}.p2rows{gap:10px}.p2s{width:18px;height:18px;font-size:7px}.p2s.y{font-size:6px}.p2n{width:20px;font-size:9px}.p2x .p2n{font-size:9px}.p2bench{gap:2px;padding:2px}.p2side{display:none}.p2lr{display:flex}.p2row h4{font-size:10px;padding:2px 8px}}
+@media(max-width:600px){.r3v{left:10px;right:auto}#r3cv{height:480px}}
+
 h2.sec{font:800 clamp(26px,4vw,40px)/1.1 Orbitron,sans-serif;margin:0 0 6px}
 .lead{color:var(--muted);margin:0 0 22px}
 .tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(16,22,44,.7);border:1px solid var(--border);margin-bottom:18px}
@@ -121,7 +171,7 @@ footer p{margin:6px 0;color:var(--muted)}
       <div class="kicker">Dept. of Artificial Intelligence &amp; Machine Learning · DSCE</div>
       <h1>CIE-3 Seat Checker</h1>
       <p class="kicker" style="color:var(--mag);margin:0 0 6px">Designed by Prof. Aman Kumar · CIE Coordinator</p>
-      <p class="sub">3rd &amp; 5th Semester · 8th – 10th December 2026. Enter your USN to see every exam you write, with the date, time, room and seat.</p>
+      <p class="sub">3rd &amp; 5th Semester · 8th – 10th December 2026. Enter your USN to see every exam you write, with the date, time, room, row, bench and seat, and a 3D view of your room.</p>
     </div>
     <div class="wrap">
       <form class="finder" id="form" autocomplete="off">
@@ -135,6 +185,21 @@ footer p{margin:6px 0;color:var(--muted)}
       </form>
     </div>
     <div class="wrap" id="result" aria-live="polite"></div>
+    <div class="wrap"><div id="r3" hidden>
+      <h3>Your seat in the room</h3>
+      <p class="lead">Pick an exam to see that room. Switch between the 2D plan and the 3D room. In 3D, drag to turn the room and pinch or scroll to zoom.</p>
+      <div class="r3tabs" id="r3tabs" role="tablist" aria-label="Your exams"></div>
+      <div class="r3dir" id="r3dir" aria-live="polite"></div>
+      <div class="r3mode" role="group" aria-label="View"><button type="button" data-m="2d" aria-pressed="false">2D view</button><button type="button" data-m="3d" aria-pressed="true">3D view</button></div>
+      <div class="r3stage">
+        <div class="r2d" id="r2d" hidden></div>
+        <canvas id="r3cv" role="img" aria-label="3D layout of your exam room with your seat marked YOU"></canvas>
+        <div class="r3msg" id="r3msg" hidden></div>
+        <div class="r3v" aria-label="Camera"><button type="button" data-v="back" aria-pressed="true">From the back</button><button type="button" data-v="seat" aria-pressed="false">From my seat</button><button type="button" data-v="top" aria-pressed="false">From above</button></div>
+      </div>
+      <div class="r3key"><span><i style="background:#ff2ecc;box-shadow:0 0 8px #ff2ecc"></i>Your seat</span><span><i style="background:#0f7f8f"></i>Another student</span><span><i style="background:#2b3354"></i>Empty seat</span></div>
+      <p class="r3note">Rows are counted from the <b>left</b> when you face the board. Benches are counted from the <b>front</b> (board side). Seat position is as you sit facing the board.</p>
+    </div></div>
   </section>
 
   <section class="band" id="timetable">
@@ -162,6 +227,7 @@ footer p{margin:6px 0;color:var(--muted)}
   <p>If your seat looks wrong, contact the CIE Coordinator before the test.</p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
 const DATA={"III":[["1DS25AI001","Aarav Yadav",[[0,"103",1,1],[1,"103",1,1],[2,"103",1,1],[3,"103",1,1],[5,"103",1,1]]],["1DS25AI002","Aashlesha Singh Rajput",[[0,"103",1,3],[1,"103",1,3],[2,"103",1,3],[3,"103",1,3],[5,"103",1,3]]],["1DS25AI003","Abhishek D Bhat",[[0,"103",2,1],[1,"103",2,1],[2,"103",2,1],[3,"103",2,1],[5,"103",2,1]]],["1DS25AI004","Acharya Amartya Santosh",[[0,"103",2,3],[1,"103",2,3],[2,"103",2,3],[3,"103",2,3],[5,"103",2,3]]],["1DS25AI005","Aditya Aiholli",[[0,"103",3,1],[1,"103",3,1],[2,"103",3,1],[3,"103",3,1],[5,"103",3,1]]],["1DS25AI006","Aditya P Joshi",[[0,"103",3,3],[1,"103",3,3],[2,"103",3,3],[3,"103",3,3],[5,"103",3,3]]],["1DS25AI007","Ajitesh Udayagiri",[[0,"103",4,1],[1,"103",4,1],[2,"103",4,1],[3,"103",4,1],[5,"103",4,1]]],["1DS25AI008","Akshit Bhati",[[0,"103",4,3],[1,"103",4,3],[2,"103",4,3],[3,"103",4,3],[5,"103",4,3]]],["1DS25AI009","Ambuj Basudev",[[0,"103",5,1],[1,"103",5,1],[2,"103",5,1],[3,"103",5,1],[5,"103",5,1]]],["1DS25AI010","Amith Shetty M",[[0,"103",5,3],[1,"103",5,3],[2,"103",5,3],[3,"103",5,3],[5,"103",5,3]]],["1DS25AI011","Amrutha V Vaddar",[[0,"103",6,1],[1,"103",6,1],[2,"103",6,1],[3,"103",6,1],[5,"103",6,1]]],["1DS25AI012","Ananya Harish",[[0,"103",6,3],[1,"103",6,3],[2,"103",6,3],[3,"103",6,3],[5,"103",6,3]]],["1DS25AI013","Anjali",[[0,"103",7,1],[1,"103",7,1],[2,"103",7,1],[3,"103",7,1],[5,"103",7,1]]],["1DS25AI014","Annapurna N",[[0,"103",7,3],[1,"103",7,3],[2,"103",7,3],[3,"103",7,3],[5,"103",7,3]]],["1DS25AI015","Atharv Nimbalkar",[[0,"103",8,1],[1,"103",8,1],[2,"103",8,1],[3,"103",8,1],[5,"103",8,1]]],["1DS25AI016","Avyakth S Kadidal",[[0,"103",8,3],[1,"103",8,3],[2,"103",8,3],[3,"103",8,3],[5,"103",8,3]]],["1DS25AI017","Ayush Aditya",[[0,"103",9,1],[1,"103",9,1],[2,"103",9,1],[3,"103",9,1],[5,"103",9,1]]],["1DS25AI018","Ayush Anjan Choudhary",[[0,"103",9,3],[1,"103",9,3],[2,"103",9,3],[3,"103",9,3],[5,"103",9,3]]],["1DS25AI019","Ayush Kumar Rai",[[0,"103",10,1],[1,"103",10,1],[2,"103",10,1],[3,"103",10,1],[5,"103",10,1]]],["1DS25AI020","Ayushmann Sharma",[[0,"103",10,3],[1,"103",10,3],[2,"103",10,3],[3,"103",10,3],[5,"103",10,3]]],["1DS25AI021","Bapugonda",[[0,"103",11,1],[1,"103",11,1],[2,"103",11,1],[3,"103",11,1],[5,"103",11,1]]],["1DS25AI022","Basaveshwara S",[[0,"103",11,3],[1,"103",11,3],[2,"103",11,3],[3,"103",11,3],[5,"103",11,3]]],["1DS25AI023","Basavkumar",[[0,"103",12,1],[1,"103",12,1],[2,"103",12,1],[3,"103",12,1],[5,"103",12,1]]],["1DS25AI024","Charulatha P R",[[0,"103",12,3],[1,"103",12,3],[2,"103",12,3],[3,"103",12,3],[5,"103",12,3]]],["1DS25AI025","Chirag A P",[[0,"103",13,1],[1,"103",13,1],[2,"103",13,1],[3,"103",13,1],[5,"103",13,1]]],["1DS25AI026","Chitralekha",[[0,"103",13,3],[1,"103",13,3],[2,"103",13,3],[3,"103",13,3],[5,"103",13,3]]],["1DS25AI027","Darshan Jain",[[0,"103",14,1],[1,"103",14,1],[2,"103",14,1],[3,"103",14,1],[5,"103",14,1]]],["1DS25AI029","Devesh Jajodia",[[0,"103",14,3],[1,"103",14,3],[2,"103",14,3],[3,"103",14,3],[5,"103",14,3]]],["1DS25AI030","Dhanushree V B",[[0,"103",15,1],[1,"103",15,1],[2,"103",15,1],[3,"103",15,1],[5,"103",15,1]]],["1DS25AI031","Eliza Deb Roy",[[0,"103",15,3],[1,"103",15,3],[2,"103",15,3],[3,"103",15,3],[5,"103",15,3]]],["1DS25AI032","G Keshav Teja",[[0,"103",16,1],[1,"103",16,1],[2,"103",16,1],[3,"103",16,1],[5,"103",16,1]]],["1DS25AI033","Gagan H Gowda",[[0,"103",16,3],[1,"103",16,3],[2,"103",16,3],[3,"103",16,3],[5,"103",16,3]]],["1DS25AI034","Gayathri K S",[[0,"103",17,1],[1,"103",17,1],[2,"103",17,1],[3,"103",17,1],[5,"103",17,1]]],["1DS25AI035","Girish G",[[0,"103",17,3],[1,"103",17,3],[2,"103",17,3],[3,"103",17,3],[5,"103",17,3]]],["1DS25AI036","Gul Somani",[[0,"103",18,1],[1,"103",18,1],[2,"103",18,1],[3,"103",18,1],[5,"103",18,1]]],["1DS25AI037","Gummireddy Viswateja",[[0,"103",18,3],[1,"103",18,3],[2,"103",18,3],[3,"103",18,3],[5,"103",18,3]]],["1DS25AI038","Harsh Kumawat",[[0,"103",19,1],[1,"103",19,1],[2,"103",19,1],[3,"103",19,1],[5,"103",19,1]]],["1DS25AI039","Harshit Kumar Maurya",[[0,"103",19,3],[1,"103",19,3],[2,"103",19,3],[3,"103",19,3],[5,"103",19,3]]],["1DS25AI040","Irshad Ali S H",[[0,"103",20,1],[1,"103",20,1],[2,"103",20,1],[3,"103",20,1],[5,"103",20,1]]],["1DS25AI041","Jozia Raees",[[0,"103",20,3],[1,"103",20,3],[2,"103",20,3],[3,"103",20,3],[5,"103",20,3]]],["1DS25AI042","K Varun Kumar",[[0,"103",21,1],[1,"103",21,1],[2,"103",21,1],[3,"103",21,1],[5,"103",21,1]]],["1DS25AI043","Kailash P N",[[0,"103",21,3],[1,"103",21,3],[2,"103",21,3],[3,"103",21,3],[5,"103",21,3]]],["1DS25AI044","Kanmani R",[[0,"103",22,1],[1,"103",22,1],[2,"103",22,1],[3,"103",22,1],[5,"103",22,1]]],["1DS25AI045","Karthik B Srinivas",[[0,"103",22,3],[1,"103",22,3],[2,"103",22,3],[3,"103",22,3],[5,"103",22,3]]],["1DS25AI046","Karthika K S",[[0,"103",23,1],[1,"103",23,1],[2,"103",23,1],[3,"103",23,1],[5,"103",23,1]]],["1DS25AI047","Kashish Modi",[[0,"103",23,3],[1,"103",23,3],[2,"103",23,3],[3,"103",23,3],[5,"103",23,3]]],["1DS25AI048","Kishan Gowda M",[[0,"103",24,1],[1,"103",24,1],[2,"103",24,1],[3,"103",24,1],[5,"103",24,1]]],["1DS25AI049","Kishan K R",[[0,"103",24,3],[1,"103",24,3],[2,"103",24,3],[3,"103",24,3],[5,"103",24,3]]],["1DS25AI050","Krishna Arora",[[0,"103",25,1],[1,"103",25,1],[2,"103",25,1],[3,"103",25,1],[5,"103",25,1]]],["1DS25AI051","Kunal Kumar Singh",[[0,"103",25,3],[1,"103",25,3],[2,"103",25,3],[3,"103",25,3],[5,"103",25,3]]],["1DS25AI052","Lakshita Dhoni",[[0,"103",26,1],[1,"103",26,1],[2,"103",26,1],[3,"103",26,1],[5,"103",26,1]]],["1DS25AI053","Madan Patil",[[0,"103",26,3],[1,"103",26,3],[2,"103",26,3],[3,"103",26,3],[5,"103",26,3]]],["1DS25AI054","Mahesh N K",[[0,"103",27,1],[1,"103",27,1],[2,"103",27,1],[3,"103",27,1],[5,"103",27,1]]],["1DS25AI055","Mallikarjun Mahesh Jalagar",[[0,"103",27,3],[1,"103",27,3],[2,"103",27,3],[3,"103",27,3],[5,"103",27,3]]],["1DS25AI056","Manas Gupta Kesarla",[[0,"501",1,1],[1,"501",1,1],[2,"501",1,1],[3,"501",1,1],[5,"501",1,1]]],["1DS25AI057","Mayank Kumar",[[0,"501",1,3],[1,"501",1,3],[2,"501",1,3],[3,"501",1,3],[5,"501",1,3]]],["1DS25AI058","Meghana K",[[0,"501",2,1],[1,"501",2,1],[2,"501",2,1],[3,"501",2,1],[5,"501",2,1]]],["1DS25AI059","Mohith T M",[[0,"501",2,3],[1,"501",2,3],[2,"501",2,3],[3,"501",2,3],[5,"501",2,3]]],["1DS25AI060","Mukesh Gowda H M",[[0,"501",3,1],[1,"501",3,1],[2,"501",3,1],[3,"501",3,1],[5,"501",3,1]]],["1DS25AI061","N Sri Sai Mokshith",[[0,"501",3,3],[1,"501",3,3],[2,"501",3,3],[3,"501",3,3],[5,"501",3,3]]],["1DS25AI062","Naitik Jaiswal",[[0,"501",4,1],[1,"501",4,1],[2,"501",4,1],[3,"501",4,1],[5,"501",4,1]]],["1DS25AI063","Namratha M C",[[0,"501",4,3],[1,"501",4,3],[2,"501",4,3],[3,"501",4,3],[5,"501",4,3]]],["1DS25AI064","Nidhi Poptani",[[0,"501",5,1],[1,"501",5,1],[2,"501",5,1],[3,"501",5,1],[5,"501",5,1]]],["1DS25AI065","Nikhil",[[0,"501",5,3],[1,"501",5,3],[2,"501",5,3],[3,"501",5,3],[5,"501",5,3]]],["1DS25AI066","Niranjan S P",[[0,"501",6,1],[1,"501",6,1],[2,"501",6,1],[3,"501",6,1],[5,"501",6,1]]],["1DS25AI067","Nithyashree K L",[[0,"501",6,3],[1,"501",6,3],[2,"501",6,3],[3,"501",6,3],[5,"501",6,3]]],["1DS25AI068","Pallavi M V",[[0,"501",7,1],[1,"501",7,1],[2,"501",7,1],[3,"501",7,1],[5,"501",7,1]]],["1DS25AI069","Partha K P",[[0,"501",7,3],[1,"501",7,3],[2,"501",7,3],[3,"501",7,3],[5,"501",7,3]]],["1DS25AI070","Pavan Kumar R",[[0,"501",8,1],[1,"501",8,1],[2,"501",8,1],[3,"501",8,1],[5,"501",8,1]]],["1DS25AI071","Pavanakumar Sangamesh Myageri",[[0,"501",8,3],[1,"501",8,3],[2,"501",8,3],[3,"501",8,3],[5,"501",8,3]]],["1DS25AI072","Prasad Ravindranath Harugeri",[[0,"501",9,1],[1,"501",9,1],[2,"501",9,1],[3,"501",9,1],[5,"501",9,1]]],["1DS25AI073","Pratyush D K",[[0,"501",9,3],[1,"501",9,3],[2,"501",9,3],[3,"501",9,3],[5,"501",9,3]]],["1DS25AI074","Pravar Singh",[[0,"501",10,1],[1,"501",10,1],[2,"501",10,1],[3,"501",10,1],[5,"501",10,1]]],["1DS25AI075","Preetham K",[[0,"501",10,3],[1,"501",10,3],[2,"501",10,3],[3,"501",10,3],[5,"501",10,3]]],["1DS25AI076","Prince Lohiya",[[0,"501",11,1],[1,"501",11,1],[2,"501",11,1],[3,"501",11,1],[5,"501",11,1]]],["1DS25AI077","Prithvin Gowda B",[[0,"501",11,3],[1,"501",11,3],[2,"501",11,3],[3,"501",11,3],[5,"501",11,3]]],["1DS25AI078","Priyanshu",[[0,"501",12,1],[1,"501",12,1],[2,"501",12,1],[3,"501",12,1],[5,"501",12,1]]],["1DS25AI080","Punith Kumar S V",[[0,"501",13,1],[1,"501",13,1],[2,"501",13,1],[3,"501",13,1],[5,"501",13,1]]],["1DS25AI081","R Varun Simhan",[[0,"501",13,3],[1,"501",13,3],[2,"501",13,3],[3,"501",13,3],[5,"501",13,3]]],["1DS25AI082","Raghav A Tallam",[[0,"501",14,1],[1,"501",14,1],[2,"501",14,1],[3,"501",14,1],[5,"501",14,1]]],["1DS25AI083","Rahul S",[[0,"501",14,3],[1,"501",14,3],[2,"501",14,3],[3,"501",14,3],[5,"501",14,3]]],["1DS25AI084","Ramya N H",[[0,"502",1,1],[1,"502",1,1],[2,"501",15,1],[3,"501",15,1],[5,"501",15,1]]],["1DS25AI085","Raviteja N",[[0,"502",1,3],[1,"502",1,3],[2,"501",15,3],[3,"501",15,3],[5,"501",15,3]]],["1DS25AI086","Renson Dsilva",[[0,"502",2,1],[1,"502",2,1],[2,"105",1,1],[3,"105",1,1],[5,"105",1,1]]],["1DS25AI087","Ridima Jain",[[0,"502",2,3],[1,"502",2,3],[2,"105",1,3],[3,"105",1,3],[5,"105",1,3]]],["1DS25AI088","Sai Pratham T",[[0,"502",3,1],[1,"502",3,1],[2,"105",2,1],[3,"105",2,1],[5,"105",2,1]]],["1DS25AI089","Sairam P Pednekar",[[0,"502",3,3],[1,"502",3,3],[2,"105",2,3],[3,"105",2,3],[5,"105",2,3]]],["1DS25AI090","Saket Kumar",[[0,"502",4,1],[1,"502",4,1],[2,"105",3,1],[3,"105",3,1],[5,"105",3,1]]],["1DS25AI091","Saloni Gupta",[[0,"502",4,3],[1,"502",4,3],[2,"105",3,3],[3,"105",3,3],[5,"105",3,3]]],["1DS25AI092","Samarth V Nayak",[[0,"502",5,1],[1,"502",5,1],[2,"105",4,1],[3,"105",4,1],[5,"105",4,1]]],["1DS25AI093","Sandeep B",[[0,"502",5,3],[1,"502",5,3],[2,"105",4,3],[3,"105",4,3],[5,"105",4,3]]],["1DS25AI094","Sangareddy",[[0,"502",6,1],[1,"502",6,1],[2,"105",5,1],[3,"105",5,1],[5,"105",5,1]]],["1DS25AI095","Shartaj J",[[0,"502",6,3],[1,"502",6,3],[2,"105",5,3],[3,"105",5,3],[5,"105",5,3]]],["1DS25AI096","Sharvani Ravishankara",[[0,"502",7,1],[1,"502",7,1],[2,"105",6,1],[3,"105",6,1],[5,"105",6,1]]],["1DS25AI097","Shivram Sulibhavi",[[0,"502",7,3],[1,"502",7,3],[2,"105",6,3],[3,"105",6,3],[5,"105",6,3]]],["1DS25AI098","Shourya",[[0,"502",8,1],[1,"502",8,1],[2,"105",7,1],[3,"105",7,1],[5,"105",7,1]]],["1DS25AI099","Shreedevi Rathoda",[[0,"502",8,3],[1,"502",8,3],[2,"105",7,3],[3,"105",7,3],[5,"105",7,3]]],["1DS25AI100","Shreyas N S",[[0,"502",9,1],[1,"502",9,1],[2,"105",8,1],[3,"105",8,1],[5,"105",8,1]]],["1DS25AI101","Shrisha G K",[[0,"502",9,3],[1,"502",9,3],[2,"105",8,3],[3,"105",8,3],[5,"105",8,3]]],["1DS25AI102","Shriyansh Raghav",[[0,"502",10,1],[1,"502",10,1],[2,"105",9,1],[3,"105",9,1],[5,"105",9,1]]],["1DS25AI103","Shubham Pant",[[0,"502",10,3],[1,"502",10,3],[2,"105",9,3],[3,"105",9,3],[5,"105",9,3]]],["1DS25AI104","Shubham Sharma",[[0,"502",11,1],[1,"502",11,1],[2,"105",10,1],[3,"105",10,1],[5,"105",10,1]]],["1DS25AI105","Sinchana A",[[0,"502",11,3],[1,"502",11,3],[2,"105",10,3],[3,"105",10,3],[5,"105",10,3]]],["1DS25AI106","Sirigi Shivani",[[0,"502",12,1],[1,"502",12,1],[2,"105",11,1],[3,"105",11,1],[5,"105",11,1]]],["1DS25AI107","Sneha",[[0,"502",12,3],[1,"502",12,3],[2,"105",11,3],[3,"105",11,3],[5,"105",11,3]]],["1DS25AI108","Sparsh Vikas",[[0,"502",13,1],[1,"502",13,1],[2,"105",12,1],[3,"105",12,1],[5,"105",12,1]]],["1DS25AI109","Spoorti Krishna Nadapurohit",[[0,"502",13,3],[1,"502",13,3],[2,"105",12,3],[3,"105",12,3],[5,"105",12,3]]],["1DS25AI110","Surakshan H N",[[0,"502",14,1],[1,"502",14,1],[2,"105",13,1],[3,"105",13,1],[5,"105",13,1]]],["1DS25AI111","Swaroop",[[0,"502",14,3],[1,"502",14,3],[2,"105",13,3],[3,"105",13,3],[5,"105",13,3]]],["1DS25AI112","Tanisha Mahesh Belagavi",[[0,"105",1,1],[1,"105",1,1],[2,"105",14,1],[3,"105",14,1],[5,"105",14,1]]],["1DS25AI113","Tanishq Kiran Nayak",[[0,"105",1,3],[1,"105",1,3],[2,"105",14,3],[3,"105",14,3],[5,"105",14,3]]],["1DS25AI114","Tejaswi P Hegde",[[0,"105",2,1],[1,"105",2,1],[2,"105",15,1],[3,"105",15,1],[5,"105",15,1]]],["1DS25AI115","Uday K R",[[0,"105",2,3],[1,"105",2,3],[2,"102",1,1],[3,"102",1,1],[5,"102",1,1]]],["1DS25AI116","Udith Gowda K S",[[0,"105",3,1],[1,"105",3,1],[2,"102",1,2],[3,"102",1,2],[5,"102",1,2]]],["1DS25AI117","Urukundappa M",[[0,"105",3,3],[1,"105",3,3],[2,"102",2,1],[3,"102",2,1],[5,"102",2,1]]],["1DS25AI118","V Kailash",[[0,"105",4,1],[1,"105",4,1],[2,"102",2,2],[3,"102",2,2],[5,"102",2,2]]],["1DS25AI119","V Suchet",[[0,"105",4,3],[1,"105",4,3],[2,"102",3,1],[3,"102",3,1],[5,"102",3,1]]],["1DS25AI120","Vankiripalli Mahammad Akheel",[[0,"105",5,1],[1,"105",5,1],[2,"102",3,2],[3,"102",3,2],[5,"102",3,2]]],["1DS25AI121","Varchas H V",[[0,"105",5,3],[1,"105",5,3],[2,"102",4,1],[3,"102",4,1],[5,"102",4,1]]],["1DS25AI122","Veginati Sanjana Harini",[[0,"105",6,1],[1,"105",6,1],[2,"102",4,2],[3,"102",4,2],[5,"102",4,2]]],["1DS25AI123","Venkatesh C",[[0,"105",6,3],[1,"105",6,3],[2,"102",5,1],[3,"102",5,1],[5,"102",5,1]]],["1DS25AI124","Vidya Toranagatti",[[0,"105",7,1],[1,"105",7,1],[2,"102",5,2],[3,"102",5,2],[5,"102",5,2]]],["1DS25AI125","Viraj",[[0,"105",7,3],[1,"105",7,3],[2,"102",6,1],[3,"102",6,1],[5,"102",6,1]]],["1DS25AI126","Yeluru Rishitha Reddy",[[0,"105",8,1],[1,"105",8,1],[2,"102",6,2],[3,"102",6,2],[5,"102",6,2]]],["26UGDS0650","Kunal",[[0,"105",8,3],[1,"105",8,3],[2,"102",7,1],[3,"102",7,1],[5,"102",7,1]]],["26UGDS0727","Harsha Deep Saa S",[[0,"105",9,1],[1,"105",9,1],[2,"102",7,2],[3,"102",7,2],[5,"102",7,2]]],["26UGDS0732","Chethan Gowda T L",[[0,"105",9,3],[1,"105",9,3],[2,"102",8,1],[3,"102",8,1],[5,"102",8,1]]],["26UGDS0685","Keerthi R",[[0,"105",10,1],[1,"105",10,1],[2,"102",8,2],[3,"102",8,2],[5,"102",8,2]]],["26UGDS1951","Jayashri Irappa Kerur",[[0,"105",10,3],[1,"105",10,3],[2,"102",9,1],[3,"102",9,1],[5,"102",9,1]]],["26UGDS0659","Ravishankar",[[0,"105",11,1],[1,"105",11,1],[2,"102",9,2],[3,"102",9,2],[5,"102",9,2]]],["26UGDS0679","Sahebagouda Hipparagi",[[0,"105",11,3],[1,"105",11,3],[2,"102",10,1],[3,"102",10,1],[5,"102",10,1]]],["26UGDS0718","Shobhitha C",[[0,"105",12,1],[1,"105",12,1],[2,"102",10,2],[3,"102",10,2],[5,"102",10,2]]],["26UGDS0733","Vinod Sadashiv Kittur",[[0,"105",12,3],[1,"105",12,3],[2,"102",11,1],[3,"102",11,1],[5,"102",11,1]]],["26UGDS2316","Pranith G",[[0,"105",13,1],[1,"105",13,1],[2,"102",11,2],[3,"102",11,2],[5,"102",11,2]]],["26UGDS2265","Suraj Kamat",[[0,"105",13,3],[1,"105",13,3],[2,"102",12,1],[3,"102",12,1],[5,"102",12,1]]],["1DS24AI016","Jainam Jain",[[0,"105",14,1],[1,"105",14,1],[2,"102",12,2],[3,"102",12,2],[5,"102",12,2]]]],"V":[["1DS24AI001","Abhishek A",[[0,"103",1,2],[1,"103",1,2],[2,"103",1,2],[3,"103",1,2],[4,"103",1,1],[5,"103",1,2]]],["1DS24AI002","Aditya Shome",[[0,"103",2,2],[1,"103",2,2],[2,"103",2,2],[3,"103",2,2],[4,"103",1,3],[5,"103",2,2]]],["1DS24AI003","Aneesh Nadgouda",[[0,"103",3,2],[1,"103",3,2],[2,"103",3,2],[3,"103",3,2],[4,"103",2,1],[5,"103",3,2]]],["1DS24AI004","Aniket Srivastava",[[0,"103",4,2],[1,"103",4,2],[2,"103",4,2],[3,"103",4,2],[4,"103",2,3],[5,"103",4,2]]],["1DS24AI005","Arpan S",[[0,"103",5,2],[1,"103",5,2],[2,"103",5,2],[3,"103",5,2],[4,"103",3,1],[5,"103",5,2]]],["1DS24AI006","Ashran Zayam Anche",[[0,"103",6,2],[1,"103",6,2],[2,"103",6,2],[3,"103",6,2],[4,"103",3,3],[5,"103",6,2]]],["1DS24AI007","Bandari Vikram",[[0,"103",7,2],[1,"103",7,2],[2,"103",7,2],[3,"103",7,2],[4,"103",4,1],[5,"103",7,2]]],["1DS24AI008","Bhimarav Rachappa Balikai",[[0,"103",8,2],[1,"103",8,2],[2,"103",8,2],[3,"103",8,2],[4,"103",4,3],[5,"103",8,2]]],["1DS24AI009","Cs Pratyusha",[[0,"103",9,2],[1,"103",9,2],[2,"103",9,2],[3,"103",9,2],[4,"103",5,1],[5,"103",9,2]]],["1DS24AI010","Chaitanya Vikas Mahajan",[[0,"103",10,2],[1,"103",10,2],[2,"103",10,2],[3,"103",10,2],[4,"103",5,3],[5,"103",10,2]]],["1DS24AI011","Channaveer S",[[0,"103",11,2],[1,"103",11,2],[2,"103",11,2],[3,"103",11,2],[4,"103",6,1],[5,"103",11,2]]],["1DS24AI012","D N Harith",[[0,"103",12,2],[1,"103",12,2],[2,"103",12,2],[3,"103",12,2],[4,"103",6,3],[5,"103",12,2]]],["1DS24AI013","Dhanush S L",[[0,"103",13,2],[1,"103",13,2],[2,"103",13,2],[3,"103",13,2],[4,"103",7,1],[5,"103",13,2]]],["1DS24AI014","Dhruv Ravindra Pajai",[[0,"103",14,2],[1,"103",14,2],[2,"103",14,2],[3,"103",14,2],[4,"103",7,3],[5,"103",14,2]]],["1DS24AI015","Gowri Simha",[[0,"103",15,2],[1,"103",15,2],[2,"103",15,2],[3,"103",15,2],[4,"103",8,1],[5,"103",15,2]]],["1DS24AI017","Jeevan A E",[[0,"103",16,2],[1,"103",16,2],[2,"103",16,2],[3,"103",16,2],[4,"103",8,3],[5,"103",16,2]]],["1DS24AI018","K Venugopal",[[0,"103",17,2],[1,"103",17,2],[2,"103",17,2],[3,"103",17,2],[4,"103",9,1],[5,"103",17,2]]],["1DS24AI019","Kavita",[[0,"103",18,2],[1,"103",18,2],[2,"103",18,2],[3,"103",18,2],[4,"103",9,3],[5,"103",18,2]]],["1DS24AI020","Sorathia Krina Apoorva",[[0,"103",19,2],[1,"103",19,2],[2,"103",19,2],[3,"103",19,2],[4,"103",10,1],[5,"103",19,2]]],["1DS24AI021","Lakshita Didwania",[[0,"103",20,2],[1,"103",20,2],[2,"103",20,2],[3,"103",20,2],[4,"103",10,3],[5,"103",20,2]]],["1DS24AI022","Lakshmi Nidhi Reddy Buchi",[[0,"103",21,2],[1,"103",21,2],[2,"103",21,2],[3,"103",21,2],[4,"103",11,1],[5,"103",21,2]]],["1DS24AI023","Likhita H",[[0,"103",22,2],[1,"103",22,2],[2,"103",22,2],[3,"103",22,2],[4,"103",11,3],[5,"103",22,2]]],["1DS24AI024","Manan K",[[0,"103",23,2],[1,"103",23,2],[2,"103",23,2],[3,"103",23,2],[4,"103",12,1],[5,"103",23,2]]],["1DS24AI025","Manasi Sandeep",[[0,"103",24,2],[1,"103",24,2],[2,"103",24,2],[3,"103",24,2],[4,"103",12,3],[5,"103",24,2]]],["1DS24AI026","Manaswini K V",[[0,"103",25,2],[1,"103",25,2],[2,"103",25,2],[3,"103",25,2],[4,"103",13,1],[5,"103",25,2]]],["1DS24AI027","Mayank Batham",[[0,"103",26,2],[1,"103",26,2],[2,"103",26,2],[3,"103",26,2],[4,"103",13,3],[5,"103",26,2]]],["1DS24AI028","N Moushmika",[[0,"103",27,2],[1,"103",27,2],[2,"103",27,2],[3,"103",27,2],[4,"103",14,1],[5,"103",27,2]]],["1DS24AI029","Nadhiya B",[[0,"501",1,2],[1,"501",1,2],[2,"501",1,2],[3,"501",1,2],[4,"103",14,3],[5,"501",1,2]]],["1DS24AI030","Namrata Sarmah",[[0,"501",2,2],[1,"501",2,2],[2,"501",1,4],[3,"501",1,4],[4,"103",15,1],[5,"501",1,4]]],["1DS24AI031","Narjis Tabbassum",[[0,"501",3,2],[1,"501",3,2],[2,"501",2,2],[3,"501",2,2],[4,"103",15,3],[5,"501",2,2]]],["1DS24AI032","Piyush Gehlot",[[0,"501",4,2],[1,"501",4,2],[2,"501",2,4],[3,"501",2,4],[4,"103",16,1],[5,"501",2,4]]],["1DS24AI033","Poorvi Shivaram Gayatri",[[0,"501",5,2],[1,"501",5,2],[2,"501",3,2],[3,"501",3,2],[4,"103",16,3],[5,"501",3,2]]],["1DS24AI034","Prajwal P",[[0,"501",6,2],[1,"501",6,2],[2,"501",3,4],[3,"501",3,4],[4,"103",17,1],[5,"501",3,4]]],["1DS24AI035","Pramod Kumar",[[0,"501",7,2],[1,"501",7,2],[2,"501",4,2],[3,"501",4,2],[4,"103",17,3],[5,"501",4,2]]],["1DS24AI036","Pranesh R",[[0,"501",8,2],[1,"501",8,2],[2,"501",4,4],[3,"501",4,4],[4,"103",18,1],[5,"501",4,4]]],["1DS24AI037","Pratham K",[[0,"501",9,2],[1,"501",9,2],[2,"501",5,2],[3,"501",5,2],[4,"103",18,3],[5,"501",5,2]]],["1DS24AI038","Raghav Bhardwaj",[[0,"501",10,2],[1,"501",10,2],[2,"501",5,4],[3,"501",5,4],[4,"103",19,1],[5,"501",5,4]]],["1DS24AI039","Raghav Shah",[[0,"501",11,2],[1,"501",11,2],[2,"501",6,2],[3,"501",6,2],[4,"103",19,3],[5,"501",6,2]]],["1DS24AI040","Rahul C N",[[0,"501",12,2],[1,"501",12,2],[2,"501",6,4],[3,"501",6,4],[4,"501",1,1],[5,"501",6,4]]],["1DS24AI041","Renuka",[[0,"501",13,2],[1,"501",13,2],[2,"501",7,2],[3,"501",7,2],[4,"501",1,3],[5,"501",7,2]]],["1DS24AI042","Reythem Kalra",[[0,"502",1,2],[1,"502",1,2],[2,"501",7,4],[3,"501",7,4],[4,"501",2,1],[5,"501",7,4]]],["1DS24AI043","Roshan Kumar C",[[0,"502",2,2],[1,"502",2,2],[2,"501",8,2],[3,"501",8,2],[4,"501",2,3],[5,"501",8,2]]],["1DS24AI044","Sai Darshan Yecham",[[0,"502",3,2],[1,"502",3,2],[2,"501",8,4],[3,"501",8,4],[4,"501",3,1],[5,"501",8,4]]],["1DS24AI045","Sai Kumar",[[0,"502",4,2],[1,"502",4,2],[2,"501",9,2],[3,"501",9,2],[4,"501",3,3],[5,"501",9,2]]],["1DS24AI046","Sanjitha S Varamballi",[[0,"502",5,2],[1,"502",5,2],[2,"501",9,4],[3,"501",9,4],[4,"501",4,1],[5,"501",9,4]]],["1DS24AI047","Shreyas Ratnakar Naik",[[0,"502",6,2],[1,"502",6,2],[2,"501",10,2],[3,"501",10,2],[4,"501",4,3],[5,"501",10,2]]],["1DS24AI048","Shritej Sudhir Bangodi",[[0,"502",7,2],[1,"502",7,2],[2,"501",10,4],[3,"501",10,4],[4,"501",5,1],[5,"501",10,4]]],["1DS24AI049","Shuvam Pal",[[0,"502",8,2],[1,"502",8,2],[2,"501",11,2],[3,"501",11,2],[4,"501",5,3],[5,"501",11,2]]],["1DS24AI050","Sougandh Shreeshail Bettad",[[0,"502",9,2],[1,"502",9,2],[2,"501",11,4],[3,"501",11,4],[4,"501",6,1],[5,"501",11,4]]],["1DS24AI051","Spoorthi",[[0,"502",10,2],[1,"502",10,2],[2,"501",12,2],[3,"501",12,2],[4,"501",6,3],[5,"501",12,2]]],["1DS24AI052","Sudhanshu D Patel",[[0,"502",11,2],[1,"502",11,2],[2,"501",12,4],[3,"501",12,4],[4,"501",7,1],[5,"501",12,4]]],["1DS24AI053","Sukanya Rudragouda Patil",[[0,"502",12,2],[1,"502",12,2],[2,"501",13,2],[3,"501",13,2],[4,"501",7,3],[5,"501",13,2]]],["1DS24AI055","T Yogesh",[[0,"502",13,2],[1,"502",13,2],[2,"501",13,4],[3,"501",13,4],[4,"501",8,1],[5,"501",13,4]]],["1DS24AI056","Tejaswini K P",[[0,"105",1,2],[1,"105",1,2],[2,"501",14,2],[3,"501",14,2],[4,"501",8,3],[5,"501",14,2]]],["1DS24AI057","Thota Sai Venkata Krishna Surya Dhanush",[[0,"105",2,2],[1,"105",2,2],[2,"501",14,4],[3,"501",14,4],[4,"501",9,1],[5,"501",14,4]]],["1DS24AI058","Ullagaddi Arpitha",[[0,"105",3,2],[1,"105",3,2],[2,"105",1,2],[3,"105",1,2],[4,"501",9,3],[5,"105",1,2]]],["1DS24AI059","Vignesh Sindhe",[[0,"105",4,2],[1,"105",4,2],[2,"105",2,2],[3,"105",2,2],[4,"501",10,1],[5,"105",2,2]]],["1DS24AI060","Vishwa Chandrappa Bytappanavar",[[0,"105",5,2],[1,"105",5,2],[2,"105",3,2],[3,"105",3,2],[4,"501",10,3],[5,"105",3,2]]],["1DS25AI400","Bhagyashree Shegunasi",[[0,"105",6,2],[1,"105",6,2],[2,"105",4,2],[3,"105",4,2],[4,"501",11,1],[5,"105",4,2]]],["1DS25AI401","Nagesh K",[[0,"105",7,2],[1,"105",7,2],[2,"105",5,2],[3,"105",5,2],[4,"501",11,3],[5,"105",5,2]]],["1DS25AI402","Sahana S",[[0,"105",8,2],[1,"105",8,2],[2,"105",6,2],[3,"105",6,2],[4,"501",12,1],[5,"105",6,2]]],["1DS25AI403","Tharungowda N K",[[0,"105",9,2],[1,"105",9,2],[2,"105",7,2],[3,"105",7,2],[4,"501",12,3],[5,"105",7,2]]],["1DS25AI404","Uday K S",[[0,"105",10,2],[1,"105",10,2],[2,"105",8,2],[3,"105",8,2],[4,"501",13,1],[5,"105",8,2]]],["1DS25AI405","Vardhan Reddy N S",[[0,"105",11,2],[1,"105",11,2],[2,"105",9,2],[3,"105",9,2],[4,"501",13,3],[5,"105",9,2]]],["1DS25AI406","Vasanthanaik L",[[0,"105",12,2],[1,"105",12,2],[2,"105",10,2],[3,"105",10,2],[4,"501",14,1],[5,"105",10,2]]],["1DS25AI407","Yatin Kumar S",[[0,"105",13,2],[1,"105",13,2],[2,"105",11,2],[3,"105",11,2],[4,"501",14,3],[5,"105",11,2]]]]};
@@ -181,15 +247,223 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const idx=new Map();
 for(const sem of ['III','V'])for(const [u,n,ss] of DATA[sem])idx.set(u.toUpperCase(),{u,n,ss,sem});
 const benchSeats=(room,bench)=>{if(room==='105'&&bench===15)return 2;if((room==='501'||room==='502')&&bench===15)return 3;return SEATS[room]||3};
+const OCC=new Map();
+for(const sem of ['III','V'])for(const [u,n,ss] of DATA[sem])for(const [i,room,b,st] of ss){const k=i+'|'+room;if(!OCC.has(k))OCC.set(k,new Set());OCC.get(k).add(b+'-'+st)}
+/* ===== Room layouts (facing the board: Row 1 is on the LEFT, Bench 1 is at the FRONT) ===== */
+const LAYOUT={
+  '103':{rows:[{n:9,p:3},{n:9,p:3},{n:9,p:3}],
+         map:b=>({r:Math.floor((b-1)/9),k:(b-1)%9})},
+  '501':{rows:[{n:7,p:4},{n:7,p:4}],extra:{p:3,r:0},
+         map:b=>b===15?{extra:true}:{r:Math.floor((b-1)/7),k:(b-1)%7}},
+  '502':{rows:[{n:7,p:4},{n:7,p:4}],extra:{p:3,r:0},
+         map:b=>b===15?{extra:true}:{r:Math.floor((b-1)/7),k:(b-1)%7}},
+  '105':{rows:[{n:7,p:4,max:3},{n:8,p:4,max:3,first:3}],
+         map:b=>b<=7?{r:0,k:b-1}:{r:1,k:b-8}},
+  '102':null /* layout to be added */
+};
+const ROWNAME=(room,r)=>{const n=LAYOUT[room].rows.length;
+  if(n===3)return['left row','middle row','right row'][r];
+  if(n===2)return['left row','right row'][r];return'row '+(r+1)};
+/* physical seats on a bench, and how many students it may hold */
+function benchInfo(room,b){
+  const L=LAYOUT[room];if(!L)return null;const m=L.map(b);
+  if(m.extra)return{extra:true,p:L.extra.p,use:L.extra.p,r:L.extra.r};
+  const row=L.rows[m.r];const p=(row.first&&m.k===0)?row.first:row.p;
+  return{r:m.r,k:m.k,p,use:Math.min(p,row.max||p)};
+}
+/* seat number in the plan -> words + physical seat index (0 = left corner) */
+function seatInfo(room,b,s){
+  const bi=benchInfo(room,b);
+  if(!bi){const w=['Left corner','Right corner'][s-1]||('Seat '+s);return{word:w,short:w,idx:s-1,of:2}}
+  let words,idx;
+  if(bi.use===3){words=['Left corner','Middle','Right corner'];idx=bi.p===4?[0,1.5,3][s-1]:s-1}
+  else if(bi.use===4){words=['Left corner','2nd from left','2nd from right','Right corner'];idx=s-1}
+  else{words=['Left corner','Right corner'];idx=s===1?0:bi.p-1}
+  return{word:words[s-1],idx,of:bi.use};
+}
+function placeText(room,b,s){
+  const bi=benchInfo(room,b),si=seatInfo(room,b,s);
+  if(!bi)return{row:'–',bench:String(b),seat:si.word,line:`Room ${room} · Bench ${b} · ${si.word} seat`};
+  if(bi.extra)return{row:'',bench:'Extra bench',seat:si.word,
+    line:`Room ${room} → the Extra bench at the front, in front of Row 1 (left row) → ${si.word.toLowerCase()} seat`};
+  return{row:String(bi.r+1),bench:String(bi.k+1),seat:si.word,
+    line:`Room ${room} → Row ${bi.r+1} (${ROWNAME(room,bi.r)}) → Bench ${bi.k+1} from the front → ${si.word.toLowerCase()} seat`};
+}
+
+/* ===== 3D viewer ===== */
+const R3=(()=>{
+  const box=document.getElementById('r3'),cv=document.getElementById('r3cv'),tabs=document.getElementById('r3tabs'),
+        dir=document.getElementById('r3dir'),msg=document.getElementById('r3msg');
+  if(!box||!window.THREE)return{show(){},hide(){}};
+  const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setClearColor(0x070b1a);
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x070b1a,26,60);
+  const cam=new THREE.PerspectiveCamera(48,1.6,.1,200);
+  scene.add(new THREE.HemisphereLight(0xbfe8ff,0x1a1030,.85));
+  const sun=new THREE.DirectionalLight(0xffffff,.65);sun.position.set(4,12,8);scene.add(sun);
+  let ctr=null;
+  if(THREE.OrbitControls){ctr=new THREE.OrbitControls(cam,cv);ctr.enableDamping=true;ctr.maxPolarAngle=Math.PI*.49;ctr.minDistance=2;ctr.maxDistance=40}
+  let world=null,me=null,views={},cur=null,list=[],t0=performance.now();
+
+  function label(text,{h=.42,fg='#e8ecf8',bg='rgba(10,16,36,.85)',bd='#00f0ff',bold=true}={}){
+    const c=document.createElement('canvas'),x=c.getContext('2d'),fs=64,f=`${bold?800:600} ${fs}px Inter,Arial,sans-serif`;
+    x.font=f;const w=Math.ceil(x.measureText(text).width)+48;c.width=w;c.height=fs+40;
+    x.font=f;x.fillStyle=bg;x.strokeStyle=bd;x.lineWidth=5;
+    const rr=22;x.beginPath();x.moveTo(rr,3);x.arcTo(w-3,3,w-3,c.height-3,rr);x.arcTo(w-3,c.height-3,3,c.height-3,rr);x.arcTo(3,c.height-3,3,3,rr);x.arcTo(3,3,w-3,3,rr);x.closePath();
+    if(bg!=='none'){x.fill();x.stroke()}
+    x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(text,w/2,c.height/2+2);
+    const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false,transparent:true}));
+    sp.scale.set(h*w/c.height,h,1);sp.renderOrder=10;return sp;
+  }
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75,metalness:.05},o));
+  const B=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+
+  function build(room,slot,bench,seat){
+    if(world){scene.remove(world);world.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material){o.material.map&&o.material.map.dispose();o.material.dispose()}})}
+    world=new THREE.Group();scene.add(world);me=null;
+    const L=LAYOUT[room];
+    const SW=.62,PITCH=1.3,AISLE=1.15;
+    const occ=OCC.get(slot+'|'+room)||new Set();
+    const rowW=L.rows.map(r=>r.p*SW+.16);
+    const totalW=rowW.reduce((a,b)=>a+b,0)+AISLE*(L.rows.length-1);
+    const cx=[];{let x=-totalW/2;rowW.forEach(w=>{cx.push(x+w/2);x+=w+AISLE})}
+    const maxN=Math.max(...L.rows.map(r=>r.n));
+    const zFront=L.extra?-PITCH:0,zBack=(maxN-1)*PITCH;
+    const boardZ=zFront-2.3,roomW=totalW+3.4,roomD=zBack-boardZ+3.2,midZ=(boardZ+zBack+2.6)/2;
+    /* floor, walls, board */
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(roomW,roomD),M(0x121a33));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,midZ);world.add(floor);
+    const grid=new THREE.GridHelper(Math.max(roomW,roomD),Math.round(Math.max(roomW,roomD)/1.3),0x2a3a6e,0x1b264a);grid.position.set(0,.005,midZ);world.add(grid);
+    const wallM=M(0x1a2347,{transparent:true,opacity:.55});
+    const fw=B(roomW,3.2,.12,M(0x1e2a52));fw.position.set(0,1.6,boardZ-.1);world.add(fw);
+    const lw=B(.1,1.1,roomD,wallM);lw.position.set(-roomW/2,.55,midZ);world.add(lw);
+    const rw=lw.clone();rw.position.x=roomW/2;world.add(rw);
+    const board=B(Math.min(totalW*.75,6.5),1.25,.06,M(0x10402f,{roughness:.4}));board.position.set(0,1.75,boardZ);world.add(board);
+    const bl=label('BOARD',{h:.5,bd:'#39ffb0',fg:'#39ffb0',bg:'rgba(6,30,22,.9)'});bl.position.set(0,1.75,boardZ+.15);world.add(bl);
+    const rl=label('ROOM '+room,{h:.62,bd:'#ff2ecc',fg:'#fff'});rl.position.set(0,2.95,boardZ+.2);world.add(rl);
+    const sL=label('◀ LEFT',{h:.55,bd:'#00f0ff',fg:'#00f0ff'});sL.position.set(-roomW/2+.6,1.4,midZ);world.add(sL);
+    const sR=label('RIGHT ▶',{h:.55,bd:'#00f0ff',fg:'#00f0ff'});sR.position.set(roomW/2-.6,1.4,midZ);world.add(sR);
+    const fr=label('▲ FRONT (board side)',{h:.34,bg:'none',fg:'#9aa3c2'});fr.position.set(0,.08,zFront-1.15);world.add(fr);
+    const bk=label('BACK of room',{h:.34,bg:'none',fg:'#9aa3c2'});bk.position.set(0,.08,zBack+2.1);world.add(bk);
+    /* benches */
+    const deskM=M(0x2a3b74),seatM=M(0x22305e),legM=M(0x0d1430),
+          emptyM=M(0x2b3354),takenM=M(0x0f7f8f,{emissive:0x004a55,emissiveIntensity:.5}),
+          meM=M(0xff2ecc,{emissive:0xff2ecc,emissiveIntensity:.9}),meDeskM=M(0x5a1a6e,{emissive:0x3a0a4a,emissiveIntensity:.6});
+    function addBench(x,z,p,use,bno,tag,isMine,mySeat){
+      const len=p*SW+.16,g=new THREE.Group();g.position.set(x,0,z);
+      const desk=B(len,.07,.42,isMine?meDeskM:deskM);desk.position.set(0,.76,-.22);g.add(desk);
+      const plank=B(len,.06,.32,seatM);plank.position.set(0,.45,.24);g.add(plank);
+      for(const lx of[-len/2+.06,len/2-.06])for(const [lz,h] of[[-.38,.76],[.36,.45]]){const l=B(.05,h,.05,legM);l.position.set(lx,h/2,lz);g.add(l)}
+      const spots=use===3&&p===4?[0,1.5,3]:use===2&&p>2?[0,p-1]:Array.from({length:use},(_,i)=>i);
+      spots.forEach((si,i)=>{const sx=-len/2+.08+SW*(si+.5),mine=isMine&&i+1===mySeat,taken=occ.has(bno+'-'+(i+1));
+        const c=B(SW*.78,.07,.27,mine?meM:taken?takenM:emptyM);c.position.set(sx,.51,.24);g.add(c);
+        if(mine){me={x:x+sx,z:z+.24}}});
+      const bl=label(tag,{h:.24,bd:isMine?'#ff2ecc':'#3b4a80',fg:isMine?'#fff':'#c9d1f0'});bl.position.set(-len/2-.32,.85,0);g.add(bl);
+      world.add(g);
+    }
+    const mine=benchInfo(room,bench);
+    L.rows.forEach((row,r)=>{
+      for(let k=0;k<row.n;k++){
+        const p=(row.first&&k===0)?row.first:row.p,use=Math.min(p,row.max||p);
+        const bno=(room==='105')?(r===0?k+1:k+8):(r*L.rows[0].n+k+1);
+        const isM=mine&&!mine.extra&&mine.r===r&&mine.k===k;
+        addBench(cx[r]-(rowW[r]-(p*SW+.16))/2,k*PITCH,p,use,bno,'B'+(k+1),isM,seat);
+      }
+      const rl=label('ROW '+(r+1),{h:.5,bd:'#00f0ff'});rl.position.set(cx[r],1.6,zBack+1.2);world.add(rl);
+      const rl2=label('ROW '+(r+1),{h:.32,bd:'#00f0ff'});rl2.position.set(cx[r],1.3,zFront-.85+(L.extra&&r===L.extra.r?-.5:0));world.add(rl2);
+    });
+    if(L.extra){const r=L.extra.r,p=L.extra.p,isM=mine&&mine.extra;
+      addBench(cx[r],-PITCH,p,p,15,'Extra bench',isM,seat)}
+    /* YOU marker */
+    if(me){const y=new THREE.Group();y.position.set(me.x,0,me.z);
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(.2,.45,24),meM);cone.rotation.x=Math.PI;cone.position.y=1.75;y.add(cone);
+      const ring=new THREE.Mesh(new THREE.RingGeometry(.38,.5,40),new THREE.MeshBasicMaterial({color:0xff2ecc,side:THREE.DoubleSide,transparent:true,opacity:.85}));ring.rotation.x=-Math.PI/2;ring.position.y=.02;y.add(ring);
+      const yl=label('YOU',{h:.42,bd:'#ff2ecc',fg:'#fff',bg:'rgba(120,10,90,.92)'});yl.position.y=2.35;y.add(yl);
+      const glow=new THREE.PointLight(0xff2ecc,1.2,3.5);glow.position.y=1.2;y.add(glow);
+      world.add(y);me.g=y;me.cone=cone}
+    const nar=(cv.clientWidth/cv.clientHeight)<1;
+    const back=[0,Math.max(6.5,totalW*.8)*(nar?1.15:1),zBack+Math.max(6,totalW*.75)*(nar?.85:1)],tgt=[0,.4,(boardZ+zBack)/2-.5];
+    views={
+      back:{p:back,t:tgt},
+      top:{p:[0,Math.max(14,roomD*1.15,totalW*1.6),midZ+.01],t:[0,0,midZ]},
+      seat:me?{p:[me.x,2.1,me.z+2.3],t:[me.x*.55,.8,boardZ+.5]}:{p:back,t:tgt}
+    };
+  }
+  let anim=null;
+  function go(v,instant){const V=views[v];if(!V)return;
+    if(me&&me.g)me.g.visible=v!=='seat';
+    const fp=cam.position.clone(),ft=ctr?ctr.target.clone():new THREE.Vector3(...V.t),tp=new THREE.Vector3(...V.p),tt=new THREE.Vector3(...V.t);
+    if(instant){cam.position.copy(tp);ctr?ctr.target.copy(tt):cam.lookAt(tt);ctr&&ctr.update();return}
+    anim={fp,ft,tp,tt,s:performance.now()};
+    box.querySelectorAll('.r3v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  }
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  addEventListener('resize',size);
+  function loop(now){
+    if(box.hidden){requestAnimationFrame(loop);return}
+    if(anim){const k=Math.min(1,(now-anim.s)/900),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      cam.position.lerpVectors(anim.fp,anim.tp,e);const t=anim.ft.clone().lerp(anim.tt,e);
+      ctr?ctr.target.copy(t):cam.lookAt(t);if(k>=1)anim=null}
+    if(me&&me.cone){const t=(now-t0)/1000;me.cone.position.y=1.75+Math.sin(t*3)*.12}
+    ctr&&ctr.update();if(!ctr&&!anim&&views.back)cam.lookAt(...views.back.t);
+    ren.render(scene,cam);requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+  box.querySelectorAll('.r3v button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+  const r2=document.getElementById('r2d');
+  let mode='3d';try{mode=localStorage.getItem('cie3view')||'3d'}catch(e){}
+  function plan2d(room,slot,bench,seat){
+    const L=LAYOUT[room],occ=OCC.get(slot+'|'+room)||new Set(),mine=benchInfo(room,bench);
+    const lab={2:['L','R'],3:['L','M','R'],4:['L','2','3','R']};
+    const bh=(bno,use,tag,isM)=>{const cells=Array.from({length:use},(_,i)=>{const y=isM&&i+1===seat,t=occ.has(bno+'-'+(i+1));
+        return `<span class="p2s ${y?'y':t?'t':''}" title="${y?'Your seat':t?'Student':'Empty'}">${y?'YOU':lab[use][i]}</span>`}).join('');
+      return `<div class="p2b"><span class="p2n">${tag}</span><span class="p2bench ${isM?'me':''}">${cells}</span></div>`};
+    const rows=L.rows.map((row,r)=>{let h=`<div class="p2row">`;
+      if(L.extra)h+=`<div class="p2x"${L.extra.r===r?'':' style="visibility:hidden" aria-hidden="true"'}>${bh(15,L.extra.p,'Extra bench',L.extra.r===r&&mine&&mine.extra)}</div>`;
+      h+=`<h4>ROW ${r+1}</h4>`;
+      for(let k=0;k<row.n;k++){const p=(row.first&&k===0)?row.first:row.p,use=Math.min(p,row.max||p);
+        const bno=room==='105'?(r===0?k+1:k+8):(r*L.rows[0].n+k+1);
+        h+=bh(bno,use,'B'+(k+1),mine&&!mine.extra&&mine.r===r&&mine.k===k)}
+      return h+`</div>`}).join('');
+    const note=L.rows.some(r=>r.max&&r.max<r.p)?'<div class="p2back">Row 2 Bench 1 has 3 seats; all other benches here are 4-seaters. At most 3 students sit on any bench (left corner, middle, right corner).</div>':'';
+    return `<div class="p2"><div class="p2board">BOARD · FRONT<span>ROOM ${room}</span></div><div class="p2lr"><span>◀ LEFT SIDE</span><span>RIGHT SIDE ▶</span></div><div class="p2mid"><span class="p2side">LEFT SIDE</span><div class="p2rows">${rows}</div><span class="p2side r">RIGHT SIDE</span></div><div class="p2back">▼ BACK of room</div>${note}</div>`;
+  }
+  function setMode(m,e){mode=m;try{localStorage.setItem('cie3view',m)}catch(_){}
+    box.querySelectorAll('.r3mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+    const has=e&&LAYOUT[e.room];
+    r2.hidden=!(has&&m==='2d');cv.style.display=has&&m==='3d'?'':'none';
+    box.querySelector('.r3v').style.display=has&&m==='3d'?'':'none';
+    if(has&&m==='3d'){size();go('back',true);box.querySelectorAll('.r3v button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='back'))}
+  }
+  box.querySelectorAll('.r3mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m,list[cur])));
+  function pick(i){
+    const e=list[i];cur=i;
+    tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+    const pt=placeText(e.room,e.bench,e.seat);
+    dir.innerHTML=`<b>${esc(SLOTS[e.i].d)} · ${esc(SLOTS[e.i].t)}</b><span>${esc(pt.line)}</span>`;
+    if(!LAYOUT[e.room]){msg.hidden=false;msg.textContent=`The layout of room ${e.room} is being added. Your seat: bench ${e.bench}, ${pt.seat.toLowerCase()}.`;setMode(mode,e);return}
+    msg.hidden=true;
+    r2.innerHTML=plan2d(e.room,e.i,e.bench,e.seat);
+    build(e.room,e.i,e.bench,e.seat);setMode(mode,e);
+  }
+  return{
+    show(s){list=s.ss.map(([i,room,bench,seat])=>({i,room,bench,seat}));box.hidden=false;
+      tabs.innerHTML=list.map((e,j)=>`<button type="button" role="tab" aria-selected="false">${esc(SLOTS[e.i].d.replace(/^\w+, /,''))} · ${SLOTS[e.i].t.includes('AM')?'Morning':'Afternoon'}<span>Room ${esc(e.room)}</span></button>`).join('');
+      tabs.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>pick(j)));
+      requestAnimationFrame(()=>{size();pick(0)})},
+    open(slot){const j=list.findIndex(e=>e.i===slot);if(j>=0)pick(j);box.scrollIntoView({behavior:'smooth',block:'start'})},
+    hide(){box.hidden=true}
+  };
+})();
+
 const res=document.getElementById('result'),inp=document.getElementById('usn');
 {const box=document.getElementById('ine');if(box)box.innerHTML=INELIGIBLE.length?INELIGIBLE.map(([u,n,s])=>`<div class="ine-card"><div class="x" aria-hidden="true">✕</div><div><b>${esc(n)}</b><span>${esc(u)} · ${esc(s)}</span></div></div>`).join(''):'<p class="free">None.</p>';}
 function show(q){
   q=(q||'').trim().toUpperCase().replace(/\s+/g,'');
-  if(!q){res.innerHTML='';return}
+  if(!q){res.innerHTML='';R3.hide();return}
   const s=idx.get(q);
   const ie=inelIdx.get(q);
-  if(!s&&ie){res.innerHTML=`<div class="err inel"><b>${esc(ie[1])} (${esc(ie[0])}) is not eligible for CIE-3.</b> No seat has been allotted. Please contact the CIE Coordinator.</div>`;window.hallFocus&&window.hallFocus(null);return}
-  if(!s){res.innerHTML=`<div class="err"><b>No match for ${esc(q)}.</b> Check the USN (for example 1DS25AI001) or your Diploma application number. If it is correct, contact the CIE Coordinator.</div>`;window.hallFocus&&window.hallFocus(null);return}
+  if(!s&&ie){res.innerHTML=`<div class="err inel"><b>${esc(ie[1])} (${esc(ie[0])}) is not eligible for CIE-3.</b> No seat has been allotted. Please contact the CIE Coordinator.</div>`;R3.hide();return}
+  if(!s){res.innerHTML=`<div class="err"><b>No match for ${esc(q)}.</b> Check the USN (for example 1DS25AI001) or your Diploma application number. If it is correct, contact the CIE Coordinator.</div>`;R3.hide();return}
   try{localStorage.setItem('cie3usn',q)}catch(e){}
   const semName=s.sem==='III'?'3rd Semester':'5th Semester';
   const byDay={};
@@ -197,15 +471,20 @@ function show(q){
   const days=['08','09','10'].map(dd=>{
     const list=byDay[dd]||[];const first=SLOTS.find(x=>x.day===dd);
     const body=list.length?list.map(e=>{
-      const sl=SLOTS[e.i],sb=SUB[s.sem][e.i],n=benchSeats(e.room,e.bench);
-      const seats=Array.from({length:n},(_,k)=>`<i class="${k+1===e.seat?'me':''}" aria-hidden="true">S${k+1}</i>`).join('');
+      const sl=SLOTS[e.i],sb=SUB[s.sem][e.i],pt=placeText(e.room,e.bench,e.seat),si=seatInfo(e.room,e.bench,e.seat),bi=benchInfo(e.room,e.bench);
+      const lab={2:['L','R'],3:['L','M','R'],4:['L','2','3','R']}[si.of]||[];
+      const seats=lab.map((t,k)=>`<i class="${k+1===e.seat?'me':''}" aria-hidden="true">${t}</i>`).join('');
+      const how=!bi?'':bi.extra?`Extra bench <span>· at the front, in front of Row 1 (left row, facing the board)</span>`:`Row ${bi.r+1} = ${ROWNAME(e.room,bi.r)} <span>(facing the board)</span> · Bench ${bi.k+1} <span>from the front</span>`;
       return `<div class="exam"><div class="time">${esc(sl.t)}</div><div class="subj">${esc(sb[0])}</div><div class="code">${esc(sb[1])}</div>
-        <div class="where"><div class="tag room">Room<b>${esc(e.room)}</b></div><div class="tag">Seat<b>${e.seat}</b></div></div>
-        <div class="bench">${seats}<small>your seat</small></div></div>`}).join(''):`<p class="free">No exam for you on this day.</p>`;
+        <div class="where"><div class="tag room">Room<b>${esc(e.room)}</b></div>${bi&&!bi.extra?`<div class="tag">Row<b>${esc(pt.row)}</b></div>`:''}<div class="tag">Bench<b${bi&&bi.extra?' style="font-size:17px"':''}>${esc(pt.bench)}</b></div><div class="tag seat">Seat<b>${esc(pt.seat)}</b></div></div>
+        <div class="bench">${seats}<small>your seat${bi&&bi.p===4&&bi.use===3?' · 4-seater, max 3':''}</small></div>
+        ${how?`<p class="howto">${how}</p>`:''}
+        <button type="button" class="v3" data-slot="${e.i}">See my seat in 3D</button></div>`}).join(''):`<p class="free">No exam for you on this day.</p>`;
     return `<article class="day"><h3>${esc(first.dl)}<span>${esc(first.d)} 2026</span></h3>${body}</article>`}).join('');
   const ini=s.n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   res.innerHTML=`<div class="who"><div class="avatar" aria-hidden="true">${esc(ini)}</div><div><h2>${esc(s.n)}</h2><p>${esc(s.u)} · ${semName} · ${s.ss.length} exams</p></div></div><div class="days">${days}</div>`;
-  window.hallFocus&&window.hallFocus(s.ss[0]);
+  R3.show(s);
+  res.querySelectorAll('.v3').forEach(b=>b.addEventListener('click',()=>R3.open(+b.dataset.slot)));
 }
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();show(inp.value);res.scrollIntoView({block:'start'})});
 const tt=document.getElementById('tt'),t3=document.getElementById('tab3'),t5=document.getElementById('tab5');
@@ -246,7 +525,7 @@ if(window.THREE){
   pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
   const stars=new THREE.Points(pg,new THREE.PointsMaterial({color:0x8fdcff,size:.06,transparent:true,opacity:.7}));scene.add(stars);
   let focus=-1;
-  window.hallFocus=e=>{focus=e?((e[2]-1)%ROWS)*COLS+((e[3]-1)%COLS):-1};
+  window.hallFocus=()=>{focus=-1};
   function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
   addEventListener('resize',size);size();
   let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
